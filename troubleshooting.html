@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<title>PromptLux — Troubleshooting</title>
+<meta name="description" content="Troubleshooting for PromptLux for iPhone: no Paste button in the Reply key, the Action button reads nothing, the free version after a reinstall, the keyboard does not appear, no drafts.">
+<link rel="canonical" href="https://promptlux.app/troubleshooting.html">
+<meta property="og:title" content="PromptLux — Troubleshooting">
+<meta property="og:description" content="The problems we hear about most with PromptLux for iPhone, and how to solve them.">
+<meta property="og:url" content="https://promptlux.app/troubleshooting.html">
+<style>
+  :root { color-scheme: light dark; --ink:#1c1c2e; --dim:#6e6e85; --accent:#E8590C; --teal:#0B7285; --bg:#f8f6f4; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e8f2; --dim:#9a9ab0; --teal:#30B0C7; --bg:#14101a; --card:#1e1826; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/1.65 -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+         background: var(--bg); padding: 40px 20px 80px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .logo { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
+  .mark { flex:0 0 44px; width:44px; height:44px; border-radius:10px; font:28px/44px sans-serif;
+          text-align:center; background:linear-gradient(135deg,#2b1c4a,#E8590C); }
+  h1 { font-size: 26px; }
+  .tag { color: var(--dim); margin-bottom: 28px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; color: var(--accent); }
+  .card { background: var(--card); border-radius: 14px; padding: 22px 24px; margin: 14px 0;
+          box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  a { color: var(--teal); }
+  ul, ol { padding-left: 20px; }
+  li { margin: 6px 0; }
+  .de { border-left: 3px solid var(--accent); padding-left: 14px; margin-top: 10px;
+        color: var(--dim); font-size: 15px; }
+  footer { margin-top: 44px; color: var(--dim); font-size: 13px; }
+  .home { margin-bottom: 4px; }
+  .home a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gap { margin-top: 8px; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="home"><a href="/">← PromptLux home</a></p>
+  <div class="logo"><div class="mark" aria-hidden="true">🦊</div><h1>PromptLux</h1></div>
+  <p class="tag">The AI prompt keyboard — local-first and private.</p>
+
+  <h2>Troubleshooting</h2>
+  <div class="card">
+    <p>The problems we hear about most, and how to solve them. Still stuck? Write to us: the address is on the
+       <a href="support.html">support page</a>.</p>
+    <ul class="gap">
+      <li><a href="#paste">The Reply key shows no Paste button</a></li>
+      <li><a href="#nothing-read">The Action button says “Nothing was read”</a></li>
+      <li><a href="#free-after-reinstall">PromptLux shows the free version after a reinstall</a></li>
+      <li><a href="#keyboard">The PromptLux keyboard does not appear</a></li>
+      <li><a href="#no-draft">The Reply key drafts nothing, or says the model is busy</a></li>
+    </ul>
+    <p class="de" lang="de">Die häufigsten Probleme und ihre Lösung, Schritt für Schritt. Noch Fragen? Schreiben Sie uns –
+       die Adresse steht auf der Support-Seite.</p>
+  </div>
+
+  <h2 id="paste">The Reply key shows no Paste button</h2>
+  <div class="card">
+    <p>This happens most often after PromptLux was deleted and installed again: your iPhone then removes the
+       PromptLux keyboard and switches its Full Access off. Without Full Access, your iPhone lets no keyboard read
+       what you copied, so the Reply key offers Use selection only.</p>
+    <ol class="gap">
+      <li>On your iPhone, open Settings › General › Keyboard › Keyboards. If PromptLux is not in the list, tap
+          Add New Keyboard… and choose PromptLux.</li>
+      <li>Tap PromptLux and switch on Allow Full Access.</li>
+      <li>Switch to another app and back, so the keyboard notices the change.</li>
+    </ol>
+    <p class="gap">Paste is then back in the Reply key, and Use selection stays beside it. Full Access is optional:
+       without it, paste the message into the text field, select it and tap Use selection. What Full Access is
+       used for is listed in the <a href="privacy.html">privacy policy</a>. Your data stays on your iPhone.</p>
+  </div>
+
+  <h2 id="nothing-read">The Action button says “Nothing was read”</h2>
+  <div class="card">
+    <p>The shortcut found no Reply key waiting for the screen. Check, in this order:</p>
+    <ol class="gap">
+      <li>In PromptLux › Settings, “Read the chat with the Action button” is switched on. After PromptLux was
+          deleted and installed again, it is off.</li>
+      <li>In the chat, open the Reply key on the PromptLux keyboard, then press and hold the Action button.</li>
+      <li>If the Reply key already holds a message that you pasted or selected, close it and open it again: a
+          message of your own is never replaced by the screen.</li>
+    </ol>
+    <p class="gap">If it says “No messages were found on that screen.”, scroll so the message is visible and press
+       the Action button again. Setting up the shortcut once is described on the
+       <a href="support.html#reply-key">support page</a>.</p>
+  </div>
+
+  <h2 id="free-after-reinstall">PromptLux shows the free version after a reinstall</h2>
+  <div class="card">
+    <p>Your purchase is kept by the App Store. In PromptLux, open Settings › PromptLux Pro and tap Restore
+       purchases, with the Apple Account you bought with; the Pro page has the same button. If you bought PromptLux
+       before version 1.2, see <a href="support.html#pro">PromptLux Pro on the support page</a>.</p>
+  </div>
+
+  <h2 id="keyboard">The PromptLux keyboard does not appear</h2>
+  <div class="card">
+    <p>In the text field, touch and hold the globe key and choose PromptLux. If PromptLux is not in that list, add
+       it: Settings › General › Keyboard › Keyboards › Add New Keyboard… › PromptLux. Some text fields do not allow
+       other keyboards, for example password fields; there your iPhone always shows its own keyboard.</p>
+  </div>
+
+  <h2 id="no-draft">The Reply key drafts nothing, or says the model is busy</h2>
+  <div class="card">
+    <p>Drafting needs an iPhone with Apple Intelligence switched on, and it drafts for English and German messages;
+       without it, the panel says why and the pads work as before. If it says the on-device model is busy, wait a
+       few seconds and tap Again. If the buttons stay gray, close the Reply key and open it again.</p>
+  </div>
+
+  <footer>PromptLux · made in Austria ·
+    <a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> ·
+    <a href="support.html#impressum" lang="de">Impressum</a></footer>
+</main>
+</body>
+</html>

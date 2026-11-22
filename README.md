@@ -8,6 +8,8 @@ Static HTML, no build step, hosted on GitHub Pages.
 | `index.html` | Landing page (live since 2026-09-14; promptlux.app since 2026-09-21) |
 | `support.html` | **App Store Support URL** — support address, FAQ, § 5 ECG Impressum (`#impressum`) |
 | `privacy.html` | **App Store Privacy Policy URL** — "Data Not Collected", keyboard privacy rules, full German statement |
+| `troubleshooting.html` | The problems we hear about most, and their fixes; linked from the support page; no script |
+| `go/us/` | The page our ChatGPT ads in the USA open — **not linked** from any other page, not in `sitemap.xml`, `noindex`; the site's only script (see below) |
 | *(no notices file)* | Deck glyphs, pad art and effects are original PromptLux artwork since 2026-10-30; no third-party icon sets ship or are shown |
 | `robots.txt`, `sitemap.xml`, `404.html` | Crawl hints and the not-found page |
 
@@ -46,3 +48,13 @@ The three page names (`index`, `support`, `privacy`) never change once submitted
 - The framed screens are captures of the 1.2 build (`assets/shots/v5-*.jpg`), cropped and resized only. `v4-genai.jpg` is still the 1.1 capture. The older `v4-*.jpg` files the page no longer uses stay in the repository.
 - **Event ribbon:** the block between `EVENT RIBBON START` and `EVENT RIBBON END` in `index.html` announces the in-app event "Respond First" (16 to 22 November 2026). Delete that block after 22 November.
 - Apple's names keep their own capitals: the class `asis` stops a line set in capitals from turning "iPhone" into capitals.
+
+## The ChatGPT-ad page `go/us/` (prepared 2026-11-22)
+
+- A page of its own for our ChatGPT ads in the USA: `go/us/index.html` with `promo.jpg` (Apple's promotion card of the app), an optional `promo.mp4` (a muted loop that plays inline; `promo.jpg` is its still frame) and `qr.png`. iPhone first: the promotion fills the first screen and is itself the App Store link (campaign `chatgpt-ads-us`; the QR code: `chatgpt-ads-us-qr`).
+- No other page links to it, `sitemap.xml` does not list it, and it carries `noindex` — keep it that way. `robots.txt` still lets every crawler in: OpenAI's ad review has to read the page.
+- It is the only page that loads `assets/pl-consent.js`, and the only page where OpenAI's measurement pixel can run. The home, support, troubleshooting, privacy and not-found pages run no script.
+- One tap: a visitor from a ChatGPT ad (`?oppref=…` or `?utm_source=openai`) and OpenAI's pixel test page see the consent question first, and both answers open the App Store. "Allow and open the App Store" starts the pixel, sends the page view and the store tap, and goes on as soon as the pixel has sent (at most 1.5 s); "Open the App Store without measuring" goes at once and loads nothing of OpenAI's. A tap on the promotion without an answer opens the App Store without the pixel. The page never moves on by itself.
+- "Privacy choices" (on the second screen, and in the computer view) changes or withdraws the answer. Owner's test switch: `?privacy_choices=1`; debug output only with `?oaiq_debug=1`.
+- Any change to what the pixel sends or stores, or to the question, changes the privacy page ("This website" and "Diese Website") in the same publish and raises `textVersion` in `assets/pl-consent.js` (2 since 2026-11-22), so that everybody is asked again.
+- Changing the picture: replace `go/us/promo.jpg`, keeping the name. A video: add `go/us/promo.mp4` (H.264, upright).

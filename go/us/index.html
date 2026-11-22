@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PromptLux on the App Store</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06070B">
+  <link rel="icon" href="../../assets/icon-180.png">
+  <link rel="apple-touch-icon" href="../../assets/icon-180.png">
+  <!--
+    The page our ChatGPT ads in the USA open (prepared 2026-11-22). A page of its own: no other page of promptlux.app
+    links here, it is not in sitemap.xml, and it carries noindex. It is the ONLY page that loads ../../assets/pl-consent.js,
+    and so the only page where OpenAI's measurement pixel can run — never before the visitor allows it.
+    iPhone first: the promotion fills the first screen and is itself the App Store link (campaign "chatgpt-ads-us"):
+    https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8
+    Change the promotion WITHOUT touching this file: replace promo.jpg (picture) or add promo.mp4 (video, H.264, upright)
+    in this folder, keeping the file names; the picture is the video's poster. qr.png opens the campaign "chatgpt-ads-us-qr".
+    One tap: a visitor from a ChatGPT ad sees the question first, and BOTH answers open the App Store ("Allow and open the
+    App Store" / "Open the App Store without measuring"). A tap on the promotion without an answer opens the App Store with
+    no pixel. The page never moves on by itself. "Privacy choices" changes or withdraws the answer.
+  -->
+  <style>
+    :root { --bg:#06070B; --ink:#F7F9FC; --ink2:#AAB3C2; --line:rgba(255,255,255,.16); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    a { color: inherit; }
+    .btn { display: inline-block; padding: 13px 20px; border-radius: 14px; text-decoration: none; font-weight: 600;
+            border: 1px solid var(--line); background: rgba(255,255,255,.08); }
+    .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .qr { display: block; width: 230px; height: 230px; border-radius: 10px; }
+    .legal { font-size: 12px; color: var(--ink2); margin: 0; }
+    .legal a { color: var(--ink2); }
+    /* PHONE (default): two full-screen pages; the first is the promotion */
+    .pages { height: 100vh; height: 100svh; overflow-y: auto; scroll-snap-type: y mandatory; }
+    .page { position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; }
+    .promo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--bg); }
+    .promo a.under { position: absolute; inset: 0; z-index: 2; }           /* the App Store link lies over the whole promotion */
+    .hint { position: absolute; z-index: 3; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom));
+             text-align: center; font-size: 13px; color: var(--ink2); margin: 0; pointer-events: none; }
+    .p2 { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+           padding: 24px 20px max(24px, env(safe-area-inset-bottom)); }
+    .p2 h1 { font-size: 24px; margin: 0; }
+    .p2 p.lead { margin: 0; color: var(--ink2); max-width: 320px; }
+    .desk { display: none; }
+    /* COMPUTER (a pointer that hovers): the picture, the code to scan with the iPhone, promptlux.app */
+    @media (hover: hover) and (pointer: fine) {
+      .pages { display: none; }
+      .desk { display: flex; gap: 56px; align-items: center; justify-content: center; min-height: 100vh; padding: 32px; }
+      .desk img.card { height: min(78vh, 720px); width: auto; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+      .desk .side { max-width: 360px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+      .desk h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+      .desk p.lead { margin: 0; color: var(--ink2); }
+      .desk .small { font-size: 14px; color: var(--ink2); }
+    }
+    :root { --indigo: #11182E; --ink-2: #AAB3C2; --radius-ui: 6px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --t-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.42rem); }
+    /* ---------- the consent question (OpenAI's measurement pixel; shown by assets/pl-consent.js) ---------- */
+    /* A bar at the bottom, so the top of the promotion stays in view. The two answers look exactly alike (no nudging),
+       and on the ad visit both open the App Store. Only the text scrolls (.pl-text): the title and the answers stay in view. */
+    .pl-consent {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; max-height: 70vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      background: var(--indigo); color: var(--ink); border-top: 1px solid var(--line);
+      padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+    }
+    .pl-consent[hidden], .pl-consent [hidden] { display: none; }
+    .pl-wrap { display: flex; flex-direction: column; min-height: 0; width: 100%; max-width: 720px; margin: 0 auto; }
+    .pl-consent h2 { flex: none; font-size: var(--t-1); margin: 0 0 var(--s-2); }
+    .pl-text { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    .pl-consent p { margin: 0 0 var(--s-3); color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+    .pl-text a { color: var(--ink); display: inline-block; padding: 12px 3px; margin: -12px -3px; }   /* 44 px tap target */
+    .pl-consent .pl-state:empty { display: none; }
+    .pl-row { flex: none; display: flex; gap: var(--s-3); }
+    .pl-row .pl-answer {
+      flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0;
+      padding: 10px 12px; border-radius: var(--radius-ui); border: 1px solid var(--ink); background: transparent;
+      color: var(--ink); font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none;
+      cursor: pointer;
+    }
+    .pl-row .pl-answer:hover { background: var(--line); }
+    html.pl-open { scroll-padding-bottom: var(--pl-bar, 0px); }   /* set by the script while the bar is open */
+    main[tabindex="-1"]:focus { outline: none; }   /* focus lands here when a question that opened by itself is answered */
+    .linklike {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none;
+      color: var(--ink-2); font: inherit; cursor: pointer;
+      text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em;
+    }
+    .linklike:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main class="pages" id="main">
+    <section class="page promo" aria-label="PromptLux on the App Store">
+      <video autoplay muted loop playsinline preload="auto" poster="promo.jpg" aria-hidden="true"><source src="promo.mp4" type="video/mp4"></video>
+      <a class="under" data-store href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8" aria-label="Download PromptLux: AI Prompt Keyboard on the App Store"></a>
+      <p class="hint">Swipe up for more ↓</p>
+    </section>
+    <section class="page p2">
+      <h1>PromptLux for iPhone</h1>
+      <p class="lead">Your prompts and texts as pads on your keyboard. One tap inserts them. Your data stays on your iPhone.</p>
+      <img class="qr" src="qr.png" width="793" height="793" alt="QR code: Get PromptLux on the App Store">
+      <p class="lead">Scan the code with an iPhone camera to open PromptLux on the App Store.</p>
+      <a class="btn primary" data-store href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8">Get PromptLux on the App Store</a>
+      <a class="btn" href="https://promptlux.app/">See the full presentation on promptlux.app</a>
+      <p class="legal"><a href="../../support.html#impressum" lang="de">Impressum</a> · <a href="../../privacy.html">Privacy Policy</a><span data-pl-choices hidden> · <button type="button" class="linklike" data-pl-open>Privacy choices</button></span></p>
+      <p class="legal">Apple, the Apple logo, App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+    </section>
+  </main>
+  <div class="desk">
+    <img class="card" src="promo.jpg" alt="Download PromptLux: AI Prompt Keyboard on the App Store">
+    <div class="side">
+      <h1>PromptLux is an app for iPhone</h1>
+      <p class="lead">See everything it does on promptlux.app, or scan the code with your iPhone camera to get it from the App Store. Your data stays on your iPhone.</p>
+      <a class="btn primary" href="https://promptlux.app/">Open promptlux.app</a>
+      <img class="qr" src="qr.png" width="793" height="793" alt="QR code: Get PromptLux on the App Store">
+      <a class="small" data-store href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8">Or open the App Store page</a>
+      <p class="legal"><a href="../../support.html#impressum" lang="de">Impressum</a> · <a href="../../privacy.html">Privacy Policy</a><span data-pl-choices hidden> · <button type="button" class="linklike" data-pl-open>Privacy choices</button></span></p>
+      <p class="legal">Apple, the Apple logo, App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p>
+    </div>
+  </div>
+<!-- CONSENT QUESTION — OpenAI's measurement pixel for our ChatGPT ads. Hidden until assets/pl-consent.js shows it:
+     by itself only to visitors from a ChatGPT ad (the "go" answers: both open the App Store), to anybody through
+     "Privacy choices" (the "stay" answers: the visitor stays on the page). Nothing of OpenAI's loads before "Allow".
+     The German block replaces the English one for a German browser. -->
+<div id="pl-consent" class="pl-consent" role="dialog" aria-modal="false" aria-labelledby="pl-consent-h-en" aria-describedby="pl-consent-d-en" hidden>
+  <div class="pl-wrap" lang="en" data-pl-lang="en">
+    <h2 id="pl-consent-h-en">Measure our ChatGPT ads?</h2>
+    <div class="pl-text">
+      <p id="pl-consent-d-en">We advertise PromptLux in ChatGPT. If you allow it, this page loads OpenAI’s measurement pixel. It stores cookies and similar entries for up to 12 months and sends OpenAI your IP address, browser details, a random browser ID, the reference of your click on our ad (if you came from one), this page’s address and whether you go on to the App Store, so that we can see whether our ads work. OpenAI links this to your ad click, may connect it with data it already has about you, for example from ChatGPT, and processes it under its own responsibility, also in the USA. Legal basis: your consent. If you say no, nothing is loaded from OpenAI, and everything works the same. You can withdraw at any time without giving reasons under “Privacy choices” at the bottom of this page; measurement before that stays lawful.</p>
+      <p>Who we are: <a href="../../support.html#impressum" lang="de">Impressum</a>. Details: <a href="../../privacy.html#this-website">Privacy Policy</a>.</p>
+      <p class="pl-state" data-state data-granted="Your current choice: allowed." data-denied="Your current choice: not allowed."></p>
+    </div>
+    <div class="pl-row" data-when="go">
+      <a class="pl-answer" data-choice="denied" href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8">Open the App Store without measuring</a>
+      <a class="pl-answer" data-choice="granted" href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8">Allow and open the App Store</a>
+    </div>
+    <div class="pl-row" data-when="stay" hidden>
+      <button type="button" class="pl-answer" data-choice="denied">Don’t allow</button>
+      <button type="button" class="pl-answer" data-choice="granted">Allow</button>
+    </div>
+  </div>
+  <div class="pl-wrap" lang="de" data-pl-lang="de" hidden>
+    <h2 id="pl-consent-h-de">Dürfen wir unsere ChatGPT-Werbung messen?</h2>
+    <div class="pl-text">
+      <p id="pl-consent-d-de">Wir werben für PromptLux in ChatGPT. Wenn Sie zustimmen, lädt diese Seite das Mess-Pixel von OpenAI. Es speichert Cookies und ähnliche Einträge für bis zu 12 Monate und übermittelt OpenAI Ihre IP-Adresse, Angaben zu Ihrem Browser, eine zufällige Browser-Kennung, die Kennung Ihres Klicks auf unsere Anzeige (wenn Sie über eine kommen), die Adresse dieser Seite und ob Sie zum App Store weitergehen – so sehen wir, ob unsere Anzeigen wirken. OpenAI ordnet dies Ihrem Anzeigenklick zu, kann es mit Daten verbinden, die es bereits über Sie hat, etwa aus ChatGPT, und verarbeitet die Daten in eigener Verantwortung, auch in den USA. Rechtsgrundlage: Ihre Einwilligung. Lehnen Sie ab, wird nichts von OpenAI geladen, und alles funktioniert genauso. Sie können jederzeit ohne Angabe von Gründen unter „Privacy choices“ am Seitenende widerrufen; die Messung bis dahin bleibt rechtmäßig.</p>
+      <p>Wer wir sind: <a href="../../support.html#impressum">Impressum</a>. Details: <a href="../../privacy.html#diese-website">Datenschutzerklärung</a>.</p>
+      <p class="pl-state" data-state data-granted="Ihre aktuelle Wahl: erlaubt." data-denied="Ihre aktuelle Wahl: nicht erlaubt."></p>
+    </div>
+    <div class="pl-row" data-when="go">
+      <a class="pl-answer" data-choice="denied" href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8">App Store ohne Messung öffnen</a>
+      <a class="pl-answer" data-choice="granted" href="https://apps.apple.com/app/apple-store/id6804645659?pt=129352231&amp;ct=chatgpt-ads-us&amp;mt=8">Erlauben und App Store öffnen</a>
+    </div>
+    <div class="pl-row" data-when="stay" hidden>
+      <button type="button" class="pl-answer" data-choice="denied">Nicht erlauben</button>
+      <button type="button" class="pl-answer" data-choice="granted">Erlauben</button>
+    </div>
+  </div>
+</div>
+<script src="../../assets/pl-consent.js" defer></script>
+</body>
+</html>
