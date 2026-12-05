@@ -12,38 +12,107 @@
 <meta property="og:description" content="What PromptLux and its optional keyboard do with your data, and who to contact.">
 <meta property="og:url" content="https://promptlux.app/privacy.html">
 <style>
-  :root { color-scheme: light dark; --ink:#1c1c2e; --dim:#6e6e85; --accent:#E8590C; --teal:#0B7285; --bg:#f8f6f4; --card:#ffffff; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#e8e8f2; --dim:#9a9ab0; --teal:#30B0C7; --bg:#14101a; --card:#1e1826; }
+:root {
+  color-scheme: light dark;
+  /* light: warm paper (the support pages' own ground), ink, one accent (ember, darkened for text) */
+  --bg: #FAF8F5; --surface: #FFFFFF; --line: #E6E1DA;
+  --ink: #14182A; --ink-2: #4E5468;
+  --accent: #A8420A; --on-accent: #FFFFFF;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
+  /* type: five sizes only */
+  --t-small: 0.875rem;
+  --t-body: 1.0625rem;
+  --t-h3: 1.25rem;
+  --t-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+  --t-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* dark: the site's own Night */
+    --bg: #080B14; --surface: #11182E; --line: #1E2740;
+    --ink: #F7F9FC; --ink-2: #AAB3C2;
+    --accent: #F47A24; --on-accent: #080B14;
   }
-  * { box-sizing: border-box; margin: 0; }
-  body { font: 16px/1.65 -apple-system, "Segoe UI", sans-serif; color: var(--ink);
-         background: var(--bg); padding: 40px 20px 80px; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .logo { display:flex; align-items:center; gap:12px; margin-bottom: 8px; }
-  .mark { flex:0 0 44px; width:44px; height:44px; border-radius:10px; font:28px/44px sans-serif;
-          text-align:center; background:linear-gradient(135deg,#2b1c4a,#E8590C); }
-  h1 { font-size: 26px; }
-  .tag { color: var(--dim); margin-bottom: 28px; }
-  h2 { font-size: 19px; margin: 34px 0 10px; color: var(--accent); }
-  .card { background: var(--card); border-radius: 14px; padding: 22px 24px; margin: 14px 0;
-          box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-  a { color: var(--teal); }
-  ul { padding-left: 20px; }
-  li { margin: 6px 0; }
-  .de { border-left: 3px solid var(--accent); padding-left: 14px; margin-top: 10px;
-        color: var(--dim); font-size: 15px; }
-  footer { margin-top: 44px; color: var(--dim); font-size: 13px; }
-  .home { margin-bottom: 4px; }
-  .home a { display: inline-flex; align-items: center; min-height: 44px; }
-  .gap { margin-top: 10px; }
-  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: var(--t-body); line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+h1 { font-size: var(--t-h1); line-height: 1.08; }
+h2 { font-size: var(--t-h2); line-height: 1.15; }
+h3 { font-size: var(--t-h3); line-height: 1.3; letter-spacing: -0.01em; }
+p { margin: 0; }
+p + p { margin-top: var(--s-3); }
+code { font-family: var(--mono); font-size: 0.92em; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: var(--s-4); }
+.muted { color: var(--ink-2); }
+.skip { position: absolute; left: var(--s-4); top: -80px; z-index: 10; padding: var(--s-2) var(--s-3);
+  background: var(--surface); color: var(--ink); border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center; }
+.skip:focus { top: var(--s-4); }
+
+/* header */
+.top { padding-block: var(--s-3); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-6); flex-wrap: wrap; }
+.lockup { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
+.lockup img { width: 32px; height: 32px; border-radius: 8px; }
+.top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+.top nav a { color: var(--ink-2); text-decoration: none; font-size: var(--t-small); display: inline-flex; align-items: center; min-height: 44px; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* footer */
+footer.site { margin-top: var(--s-16); padding-block: var(--s-8) var(--s-12); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
+footer.site ul { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+footer.site ul a { color: var(--ink-2); display: inline-flex; align-items: center; min-height: 44px; }
+footer.site p { max-width: 70ch; }
+footer.site p + p { margin-top: var(--s-2); }
+
+/* ---------- support, privacy, troubleshooting ---------- */
+main.wrap { max-width: 760px; padding-top: var(--s-4); padding-bottom: var(--s-8); }
+.home { margin: 0; }
+.home a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-small); }
+.logo { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
+.logo .mark { width: 40px; height: 40px; border-radius: 9px; }
+.logo h1, main.wrap > h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem); }
+.tag { color: var(--ink-2); margin-top: var(--s-2); margin-bottom: var(--s-8); }
+main.wrap h2 { font-size: var(--t-h3); margin: var(--s-12) 0 var(--s-3); }
+main.wrap h3 { font-size: var(--t-body); margin: var(--s-6) 0 var(--s-2); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-6); margin: var(--s-3) 0; }
+.card ul, .card ol { padding-left: 1.2em; margin: 0; }
+.card p + ul, .card p + ol, .card ul + p, .card ol + p { margin-top: var(--s-3); }
+@media (max-width: 480px) { .card { padding: var(--s-4) 20px; } }
+.card li { margin: var(--s-3) 0; }
+.card li:first-child { margin-top: 0; }
+.card li:last-child { margin-bottom: 0; }
+.card ol ol, .card li ol { margin-top: var(--s-2); }
+.card ol li, .card li ol li { margin: var(--s-2) 0; }
+.qa { margin: 0; }
+.qa dt { font-weight: 600; }
+.qa dd { margin: var(--s-2) 0 0; color: var(--ink); }
+.qa dd + dt { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.de { border-left: 3px solid var(--accent); padding-left: var(--s-4); margin-top: var(--s-3); color: var(--ink-2); }
+.gap { margin-top: var(--s-2); }
+p > strong > a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
+main.wrap > footer { margin-top: var(--s-12); padding-top: var(--s-6); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
+main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); }
+.toc { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 0; }
+.toc a { display: inline-flex; align-items: center; min-height: 44px; }
 </style>
 </head>
 <body>
 <main class="wrap">
   <p class="home"><a href="/">← PromptLux home</a></p>
-  <div class="logo"><div class="mark" aria-hidden="true">🦊</div><h1>PromptLux — Privacy Policy</h1></div>
+  <div class="logo"><img class="mark" src="assets/icon-256.png" width="40" height="40" alt=""><h1>PromptLux — Privacy Policy</h1></div>
   <p class="tag">Effective for PromptLux for iPhone, version 1.0 and later. What is marked “from version 1.2” or “from version 1.2.1” applies from that version on. Last updated: 22 November 2026.</p>
 
   <div class="card">
@@ -60,7 +129,7 @@
           purchases (see “Purchases” below).</li>
       <li>AI features (Prompt Doctor rewrites, variable value suggestions, Variablize,
           title &amp; collection suggestions and, from version 1.2, drafting answers and
-          rewording messages with the Reply key and rewording a text in the Message
+          rewording messages with Reply and rewording a text in the Message
           Designer) run entirely <strong>on-device</strong> via Apple Intelligence. Your
           prompts and messages are never sent to us or to anyone else by the app.</li>
       <li>Exports are files <em>you</em> create and share deliberately; they never leave
@@ -87,9 +156,9 @@
       <li>“Allow Full Access” is optional. Up to version 1.1 it is used for one thing: the
           keyboard’s <em>Add</em> button, which hands text you selected back to the PromptLux
           app. In version 1.2 it is used for three things: the <em>Add</em> button; saving
-          a pad you fill on the keyboard; and the <em>Paste</em> button of the Reply key.
+          a pad you fill on the keyboard; and the <em>Paste</em> button of the Reply panel.
           From version 1.2.1 it is used for four things: the <em>Add</em> button; saving a
-          pad you fill on the keyboard; the <em>Paste</em> button of the Reply key; and, if
+          pad you fill on the keyboard; the <em>Paste</em> button of the Reply panel; and, if
           you switch on “Keep a copy in the clipboard”, copying a note’s list to the
           clipboard when you insert it (see “Notes on the keyboard” below).
           Reading the chat with the Action Button may need it as well. <em>Add</em> and
@@ -125,28 +194,27 @@
     </ul>
   </div>
 
-  <h2>The Reply key (from version 1.2)</h2>
+  <h2>Reply and the golden key (from version 1.2)</h2>
   <div class="card">
-    <p>The keyboard’s Reply key drafts an answer to a message you hand to it. You can hand
+    <p>The keyboard’s golden key opens Reply, which drafts an answer to a message you hand to it. You can hand
        it a message in three ways: with the <em>Paste</em> button (a message or a screenshot
        of the chat that you copied), by selecting text in the field you are typing in, or —
        if you switch this on in the app, and you can switch it off there at any time — by
        pressing and holding the Action Button of your iPhone, which lets Apple’s Shortcuts
-       app take a picture of the screen and hand it to PromptLux. Then — only while the Reply key’s panel is open and
-       waiting — the app reads the text on that screen and hands its lines to the Reply
-       key, which keeps only the chat.</p>
+       app take a picture of the screen and hand it to PromptLux. Then — only while the Reply panel is open and
+       waiting — the app reads the text on that screen and hands its lines to Reply, which keeps only the chat.</p>
     <ul>
       <li>The text on a screenshot or a picture of the screen is recognized
           <strong>on your device</strong> by Apple’s Vision framework. The message and the
           drafts are processed <strong>on your device</strong> by Apple Intelligence. The
           app sends them to nobody; it contains no network code of its own.</li>
       <li>PromptLux holds a message, and the lines it read from a screen, in memory only:
-          until a draft goes into your text field, you close the Reply key’s panel or the
+          until a draft goes into your text field, you close the Reply panel or the
           keyboard leaves the screen — and a message for at most five minutes after you
           handed it over or picked it. It does not add the message or the picture to your library. How long
           your iPhone and the Shortcuts app keep a picture they took, and how long a text
           or screenshot you copied stays on the clipboard, is governed by Apple.</li>
-      <li>A message you hand to the Reply key was usually written by somebody else. It is
+      <li>A message you hand to Reply was usually written by somebody else. It is
           used only to draft your answer — or, if you switch to Reword, to reword the text
           you pasted or selected. When the Action Button reads the chat, the messages above
           it on that screen are used as background for the answer.</li>
@@ -277,7 +345,7 @@
   <h2 lang="de">Deutsch — Datenschutzerklärung</h2>
   <div class="card" lang="de">
     <p><strong>Die PromptLux-App sendet keine Ihrer Daten und betreibt kein Tracking. Ihre Daten bleiben auf Ihrem iPhone.</strong> Die App erhebt und überträgt keine personenbezogenen Daten: kein Konto, kein Server, keine Analyse.</p>
-    <p class="de">Alle Prompts, Texte, Sammlungen, Variablen, Decks, Bilder, Notizen und Einstellungen bleiben ausschließlich auf Ihrem Gerät. Die App enthält keinen eigenen Netzwerkcode: kein Server, keine Konten, keine Analyse, kein Tracking, keine Werbung. Ab Version 1.2 kontaktiert die App selbst nur einen Dienst außerhalb des Geräts: den App Store, für Käufe. KI-Funktionen laufen vollständig auf dem Gerät (Apple Intelligence). Die optionale Tastatur („PromptLux“) protokolliert niemals Eingaben in anderen Apps und überträgt nichts. Text, den Sie ab Version 1.2 im eigenen Feld der Tastatur für ein neues Pad schreiben, wird erst zum Pad, wenn Sie auf „Save“ tippen. Ab Version 1.2.1 behält eine Notiz nur die Texte, die Sie darauf legen (siehe „Notizen auf der Tastatur“ unten). Die Einstellung „Vollzugriff erlauben“ ist optional: Bis Version 1.1 dient sie nur der Taste „Add“, die den von Ihnen markierten Text an die PromptLux-App übergibt. In Version 1.2 dient sie drei Dingen: der Taste „Add“, dem Sichern eines Pads, das Sie auf der Tastatur gefüllt haben, und der Schaltfläche „Paste“ der Reply-Taste. Ab Version 1.2.1 dient sie vier Dingen: der Taste „Add“, dem Sichern eines Pads, das Sie auf der Tastatur gefüllt haben, der Schaltfläche „Paste“ der Reply-Taste und – wenn Sie „Keep a copy in the clipboard“ einschalten – dem Kopieren der Liste einer Notiz in die Zwischenablage, wenn Sie sie einfügen (siehe „Notizen auf der Tastatur“ unten). Das Lesen des Chats mit der Aktionstaste benötigt sie möglicherweise ebenfalls. „Add“ und das Sichern eines Pads übergeben Text auf Ihrem Gerät von der Tastatur an die PromptLux-App (App Group); mit „Paste“ liest die Tastatur, was Sie kopiert haben, und zwar nur, wenn Sie darauf tippen. Ob mit oder ohne Vollzugriff: PromptLux überträgt Ihre Prompts, Nachrichten und Notizen nicht. Sie können den Vollzugriff jederzeit unter Einstellungen › Allgemein › Tastatur › Tastaturen › PromptLux ausschalten. Ab Version 1.2 entwirft die Reply-Taste eine Antwort auf eine Nachricht, die Sie ihr übergeben, und zwar auf drei Wegen: mit „Paste“ (eine Nachricht oder ein Bildschirmfoto des Chats, die Sie kopiert haben), indem Sie Text in dem Feld markieren, in dem Sie schreiben, oder – wenn Sie es in der App einschalten; dort können Sie es jederzeit wieder ausschalten – indem Sie die Aktionstaste Ihres iPhone gedrückt halten. Dann nimmt Apples Kurzbefehle-App ein Bildschirmfoto auf und übergibt es an PromptLux; nur solange das Fenster der Reply-Taste geöffnet ist und wartet, liest die App den Text auf diesem Bildschirm und übergibt seine Zeilen an die Reply-Taste, die nur den Chat behält. Der Text auf einem Bildschirmfoto wird auf Ihrem Gerät mit Apples Vision-Framework erkannt; Nachricht und Entwürfe werden auf Ihrem Gerät von Apple Intelligence verarbeitet. Die App überträgt sie an niemanden. PromptLux hält eine Nachricht und die von einem Bildschirm gelesenen Zeilen nur im Arbeitsspeicher: bis ein Entwurf in Ihr Textfeld kommt, Sie das Fenster der Reply-Taste schließen oder die Tastatur vom Bildschirm verschwindet – eine Nachricht höchstens fünf Minuten, nachdem Sie sie übergeben oder ausgewählt haben. Nachricht und Bildschirmfoto nimmt PromptLux nicht in Ihre Bibliothek auf. Wie lange Ihr iPhone und die Kurzbefehle-App ein aufgenommenes Bildschirmfoto behalten und wie lange Kopiertes in der Zwischenablage bleibt, bestimmt Apple. Eine übergebene Nachricht stammt meist von jemand anderem; sie dient nur dazu, Ihre Antwort zu entwerfen – oder, wenn Sie auf „Reword“ umschalten, den eingesetzten oder markierten Text umzuformulieren. Liest die Aktionstaste den Chat, dienen die Nachrichten darüber auf diesem Bildschirm der Antwort als Hintergrund. Ein Entwurf kommt erst in Ihr Textfeld, wenn Sie darauf tippen; senden müssen Sie ihn selbst, und Sie sind für die Nachricht verantwortlich, die Sie senden. Käufe (PromptLux Pro, einmalig oder als Monatsabo; ab Version 1.2.1 auch PromptLux Max, einmalig) wickelt Apple ab; Zahlungsdaten und Angaben, die Sie identifizieren, erhalten wir nicht. Apples Berichte zeigen uns Käufe und Abos ohne Ihren Namen, Ihren Apple Account oder Kontaktdaten: meist in Summen, etwa nach Produkt, Preis und Land oder Region, bei Abos auch anonymisierte Angaben wie Beginn oder Kündigung. Ob Sie PromptLux Pro, PromptLux Max oder die App vor Version 1.2 gekauft haben, fragt die App auf Ihrem iPhone bei Apple ab; sie erfährt dabei nur, was Sie gekauft haben, und an uns geht nichts. Mit dem Löschen der App werden ihre Daten vom Gerät entfernt; exportierte Dateien, anderswo eingefügte, kopierte oder geteilte Texte sowie Geräte- und iCloud-Backups bleiben erhalten, bis Sie sie dort löschen.</p>
+    <p class="de">Alle Prompts, Texte, Sammlungen, Variablen, Decks, Bilder, Notizen und Einstellungen bleiben ausschließlich auf Ihrem Gerät. Die App enthält keinen eigenen Netzwerkcode: kein Server, keine Konten, keine Analyse, kein Tracking, keine Werbung. Ab Version 1.2 kontaktiert die App selbst nur einen Dienst außerhalb des Geräts: den App Store, für Käufe. KI-Funktionen laufen vollständig auf dem Gerät (Apple Intelligence). Die optionale Tastatur („PromptLux“) protokolliert niemals Eingaben in anderen Apps und überträgt nichts. Text, den Sie ab Version 1.2 im eigenen Feld der Tastatur für ein neues Pad schreiben, wird erst zum Pad, wenn Sie auf „Save“ tippen. Ab Version 1.2.1 behält eine Notiz nur die Texte, die Sie darauf legen (siehe „Notizen auf der Tastatur“ unten). Die Einstellung „Vollzugriff erlauben“ ist optional: Bis Version 1.1 dient sie nur der Schaltfläche „Add“, die den von Ihnen markierten Text an die PromptLux-App übergibt. In Version 1.2 dient sie drei Dingen: der Schaltfläche „Add“, dem Sichern eines Pads, das Sie auf der Tastatur gefüllt haben, und der Schaltfläche „Paste“ im Reply-Fenster. Ab Version 1.2.1 dient sie vier Dingen: der Schaltfläche „Add“, dem Sichern eines Pads, das Sie auf der Tastatur gefüllt haben, der Schaltfläche „Paste“ im Reply-Fenster und – wenn Sie „Keep a copy in the clipboard“ einschalten – dem Kopieren der Liste einer Notiz in die Zwischenablage, wenn Sie sie einfügen (siehe „Notizen auf der Tastatur“ unten). Das Lesen des Chats mit der Aktionstaste benötigt sie möglicherweise ebenfalls. „Add“ und das Sichern eines Pads übergeben Text auf Ihrem Gerät von der Tastatur an die PromptLux-App (App Group); mit „Paste“ liest die Tastatur, was Sie kopiert haben, und zwar nur, wenn Sie darauf tippen. Ob mit oder ohne Vollzugriff: PromptLux überträgt Ihre Prompts, Nachrichten und Notizen nicht. Sie können den Vollzugriff jederzeit unter Einstellungen › Allgemein › Tastatur › Tastaturen › PromptLux ausschalten. Ab Version 1.2 entwirft Reply, das Sie mit dem golden key öffnen, eine Antwort auf eine Nachricht, die Sie übergeben, und zwar auf drei Wegen: mit „Paste“ (eine Nachricht oder ein Bildschirmfoto des Chats, die Sie kopiert haben), indem Sie Text in dem Feld markieren, in dem Sie schreiben, oder – wenn Sie es in der App einschalten; dort können Sie es jederzeit wieder ausschalten – indem Sie die Aktionstaste Ihres iPhone gedrückt halten. Dann nimmt Apples Kurzbefehle-App ein Bildschirmfoto auf und übergibt es an PromptLux; nur solange das Reply-Fenster geöffnet ist und wartet, liest die App den Text auf diesem Bildschirm und übergibt seine Zeilen an Reply, das nur den Chat behält. Der Text auf einem Bildschirmfoto wird auf Ihrem Gerät mit Apples Vision-Framework erkannt; Nachricht und Entwürfe werden auf Ihrem Gerät von Apple Intelligence verarbeitet. Die App überträgt sie an niemanden. PromptLux hält eine Nachricht und die von einem Bildschirm gelesenen Zeilen nur im Arbeitsspeicher: bis ein Entwurf in Ihr Textfeld kommt, Sie das Reply-Fenster schließen oder die Tastatur vom Bildschirm verschwindet – eine Nachricht höchstens fünf Minuten, nachdem Sie sie übergeben oder ausgewählt haben. Nachricht und Bildschirmfoto nimmt PromptLux nicht in Ihre Bibliothek auf. Wie lange Ihr iPhone und die Kurzbefehle-App ein aufgenommenes Bildschirmfoto behalten und wie lange Kopiertes in der Zwischenablage bleibt, bestimmt Apple. Eine übergebene Nachricht stammt meist von jemand anderem; sie dient nur dazu, Ihre Antwort zu entwerfen – oder, wenn Sie auf „Reword“ umschalten, den eingesetzten oder markierten Text umzuformulieren. Liest die Aktionstaste den Chat, dienen die Nachrichten darüber auf diesem Bildschirm der Antwort als Hintergrund. Ein Entwurf kommt erst in Ihr Textfeld, wenn Sie darauf tippen; senden müssen Sie ihn selbst, und Sie sind für die Nachricht verantwortlich, die Sie senden. Käufe (PromptLux Pro, einmalig oder als Monatsabo; ab Version 1.2.1 auch PromptLux Max, einmalig) wickelt Apple ab; Zahlungsdaten und Angaben, die Sie identifizieren, erhalten wir nicht. Apples Berichte zeigen uns Käufe und Abos ohne Ihren Namen, Ihren Apple Account oder Kontaktdaten: meist in Summen, etwa nach Produkt, Preis und Land oder Region, bei Abos auch anonymisierte Angaben wie Beginn oder Kündigung. Ob Sie PromptLux Pro, PromptLux Max oder die App vor Version 1.2 gekauft haben, fragt die App auf Ihrem iPhone bei Apple ab; sie erfährt dabei nur, was Sie gekauft haben, und an uns geht nichts. Mit dem Löschen der App werden ihre Daten vom Gerät entfernt; exportierte Dateien, anderswo eingefügte, kopierte oder geteilte Texte sowie Geräte- und iCloud-Backups bleiben erhalten, bis Sie sie dort löschen.</p>
     <p class="de"><strong>Notizen auf der Tastatur (ab Version 1.2.1).</strong> Eine Notiz ist das Notiz-Symbol, das Sie in der App auf ein Deck legen. Auf der Tastatur sammelt sie Texte, die Sie in einem Textfeld markieren: Text markieren, dann die Notiz antippen – sie nimmt den Text auf. Halten Sie die Notiz gedrückt, fügt sie ihre Texte dort ein, wo Ihr Cursor steht, als Liste oder als Fließtext. Eine Notiz behält nur die Texte, die Sie darauf legen. Die Texte liegen in einer eigenen Datei der PromptLux-Tastatur auf Ihrem iPhone; iOS schützt diese Datei, solange Ihr iPhone gesperrt ist. Die PromptLux-App liest diese Datei nicht, PromptLux überträgt die Texte an niemanden, und sie sind nicht Teil eines Backups Ihres iPhone. Ihre Daten bleiben auf Ihrem iPhone. Fügen Sie die Liste einer Notiz ein, wird die Notiz geleert und ist frei für neue Texte; „Undo“ holt die Texte zurück. Der Schalter „Keep a copy in the clipboard“ in der App (unter „Settings“) ist aus, bis Sie ihn einschalten. Ist er an, bleibt die eingefügte Liste zusätzlich in der Zwischenablage, falls ein Textfeld sie nicht annimmt. Die Kopie ersetzt, was vorher in der Zwischenablage war, und bleibt dort, bis etwas anderes kopiert wird. Für diese Kopie ist der Vollzugriff nötig. Die Kopie bleibt auf diesem iPhone: iOS gibt sie nicht an Ihre anderen Geräte weiter. Wie alles Kopierte kann eine App auf diesem iPhone sie lesen, wenn Sie sie dort einfügen oder dieser App das Einfügen erlauben.</p>
     <p class="de">Verantwortlicher: Helmut Müller-Leutgeb, Kärntner Straße 32, 8720 Knittelfeld, Österreich —
        promptfox@psystream.net. Schreiben Sie uns, verarbeiten wir Ihre E-Mail-Adresse und
@@ -372,7 +440,7 @@
        <a href="support.html">support page</a>.</p>
   </div>
 
-  <footer>PromptLux · made in Austria · this page is the App Store Privacy Policy URL ·
+  <footer>PromptLux · this page is the App Store Privacy Policy URL ·
     <a href="support.html">Support</a> · <a href="support.html#impressum" lang="de">Impressum</a></footer>
 </main>
 </body>
