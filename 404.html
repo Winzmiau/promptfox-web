@@ -1,29 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="256x256" href="/assets/icon-256.png">
 <title>PromptLux — Page not found</title>
-<style>
-  :root { color-scheme: light dark; --ink:#1c1c2e; --dim:#6e6e85; --accent:#E8590C; --teal:#0B7285; --bg:#f8f6f4; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#e8e8f2; --dim:#9a9ab0; --teal:#30B0C7; --bg:#14101a; } }
-  body { margin: 0; font: 16px/1.65 -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); padding: 40px 20px 80px; }
-  main { max-width: 720px; margin: 0 auto; }
-  h1 { font-size: 26px; color: var(--accent); }
-  a { color: var(--teal); display: inline-flex; align-items: center; min-height: 44px; margin-right: 16px; }
-</style>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070816">
+<link rel="icon" type="image/webp" sizes="96x96" href="/assets/img/icon-96.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/pl-site.css">
 </head>
-<body>
-<main>
+<body class="small">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top wrap">
+  <a class="brand" href="/"><img src="/assets/img/icon-96.webp" width="30" height="30" alt="">PromptLux</a>
+  <input class="menu-i" type="checkbox" id="menu"><label class="menu-b" for="menu">Menu</label>
+  <nav class="nav" aria-label="Main">
+    <a href="/#how">How it works</a><a href="/christmas/">Christmas deck</a><a href="/#looks">Looks</a><a href="/#levels">Levels</a><a href="/support.html">Support</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <p><span class="sr">404</span><span class="dg" aria-hidden="true"><svg class="hl" style="--w:18" viewBox="0 0 18 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M0 2h1v3h-1zM3 2h1v3h-1zM7 2h3v1h-3zM12 2h1v3h-1zM15 2h1v3h-1zM6 3h1v3h-1zM10 3h1v1h-1zM9 4h2v1h-2zM0 5h5v1h-5zM8 5h1v1h-1zM10 5h1v3h-1zM12 5h5v1h-5zM3 6h1v3h-1zM6 6h2v1h-2zM15 6h1v3h-1zM6 7h1v1h-1zM7 8h3v1h-3z"></path></g><path fill="#FF9A3D" d="M0 2h1v3h-1zM3 2h1v3h-1zM7 2h3v1h-3zM12 2h1v3h-1zM15 2h1v3h-1zM6 3h1v3h-1zM10 3h1v1h-1zM9 4h2v1h-2zM0 5h5v1h-5zM8 5h1v1h-1zM10 5h1v3h-1zM12 5h5v1h-5zM3 6h1v3h-1zM6 6h2v1h-2zM15 6h1v3h-1zM6 7h1v1h-1zM7 8h3v1h-3z"></path></svg><i class="br"></i></span></p>
   <h1>That page does not exist.</h1>
-  <p>
-    <a href="/">PromptLux home</a>
-    <a href="/support.html">Support</a>
-    <a href="/privacy.html">Privacy Policy</a>
-    <a href="/support.html#impressum" lang="de">Impressum</a>
-  </p>
+  <ul>
+    <li><a href="/">PromptLux home</a></li>
+    <li><a href="/support.html">Support</a></li>
+    <li><a href="/privacy.html">Privacy Policy</a></li>
+    <li><a href="/support.html#impressum" lang="de">Impressum</a></li>
+  </ul>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <p>For iPhone with iOS 26 or later. The app is in English.</p>
+    <nav aria-label="More"><ul>
+      <li><a href="/support.html">Support</a></li><li><a href="/troubleshooting.html">Troubleshooting</a></li><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/support.html#impressum" lang="de">Impressum</a></li>
+    </ul></nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,467 +1,327 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-season="christmas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PromptLux: AI Prompt Keyboard</title>
-<meta name="description" content="A new interface to prompt AI on iPhone: your best prompts as pads on the keyboard, inserted in compatible apps with a tap. Your data stays on your iPhone.">
-<meta name="color-scheme" content="light dark">
-<meta property="og:title" content="PromptLux: AI Prompt Keyboard">
-<meta property="og:description" content="A new interface to prompt AI on iPhone: your best prompts as pads on the keyboard, inserted in compatible apps with a tap. Your data stays on your iPhone.">
+<title>PromptLux: AI Prompt Keyboard for iPhone</title>
+<meta name="description" content="Stop retyping prompts. PromptLux puts them on your iPhone keyboard as pads: one tap inserts the whole prompt. Create in minutes, not hours.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070816">
+<meta property="og:title" content="PromptLux: a new interface to prompt AI">
+<meta property="og:description" content="Your AI prompts as pads on your iPhone keyboard. One tap inserts the whole prompt, so you create instead of retyping.">
 <meta property="og:image" content="https://promptlux.app/assets/promptfox-og-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PromptLux: a visual prompt keyboard for iPhone, shown next to a screenshot of the PromptLux keyboard with its prompt pads.">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:alt" content="The words “Stop retyping. Tap a prompt.” in pixel letters beside a deck of lit pads, in front of a pixel-art city at night.">
 <meta property="og:url" content="https://promptlux.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PromptLux">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://promptlux.app/">
-<link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png">
+<link rel="icon" type="image/webp" sizes="96x96" href="assets/img/icon-96.webp">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
-<style>
-:root {
-  color-scheme: light dark;
-  /* light: warm paper (the support pages' own ground), ink, one accent (ember, darkened for text) */
-  --bg: #FAF8F5; --surface: #FFFFFF; --line: #E6E1DA;
-  --ink: #14182A; --ink-2: #4E5468;
-  --accent: #A8420A; --on-accent: #FFFFFF;
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
-  /* type: five sizes only */
-  --t-small: 0.875rem;
-  --t-body: 1.0625rem;
-  --t-h3: 1.25rem;
-  --t-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
-  --t-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* dark: the site's own Night */
-    --bg: #080B14; --surface: #11182E; --line: #1E2740;
-    --ink: #F7F9FC; --ink-2: #AAB3C2;
-    --accent: #F47A24; --on-accent: #080B14;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font); font-size: var(--t-body); line-height: 1.6;
-  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-h1 { font-size: var(--t-h1); line-height: 1.08; }
-h2 { font-size: var(--t-h2); line-height: 1.15; }
-h3 { font-size: var(--t-h3); line-height: 1.3; letter-spacing: -0.01em; }
-p { margin: 0; }
-p + p { margin-top: var(--s-3); }
-code { font-family: var(--mono); font-size: 0.92em; }
-.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: var(--s-4); }
-.muted { color: var(--ink-2); }
-.skip { position: absolute; left: var(--s-4); top: -80px; z-index: 10; padding: var(--s-2) var(--s-3);
-  background: var(--surface); color: var(--ink); border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center; }
-.skip:focus { top: var(--s-4); }
-
-/* header */
-.top { padding-block: var(--s-3); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-6); flex-wrap: wrap; }
-.lockup { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
-.lockup img { width: 32px; height: 32px; border-radius: 8px; }
-.top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-.top nav a { color: var(--ink-2); text-decoration: none; font-size: var(--t-small); display: inline-flex; align-items: center; min-height: 44px; }
-.top nav a:hover { color: var(--ink); text-decoration: underline; }
-
-/* footer */
-footer.site { margin-top: var(--s-16); padding-block: var(--s-8) var(--s-12); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
-footer.site ul { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-footer.site ul a { color: var(--ink-2); display: inline-flex; align-items: center; min-height: 44px; }
-footer.site p { max-width: 70ch; }
-footer.site p + p { margin-top: var(--s-2); }
-
-/* ---------- home page ---------- */
-.hero { padding-block: var(--s-12) var(--s-16); text-align: center; }
-.hero h1 { max-width: 16ch; margin-inline: auto; }
-.hero .line { color: var(--ink-2); font-size: var(--t-h3); line-height: 1.45; max-width: 36ch; margin: var(--s-4) auto 0; }
-.cta { margin-top: var(--s-8); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s-3) var(--s-6); }
-.button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s-6); border-radius: 999px;
-  background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-.button:hover { color: var(--on-accent); filter: brightness(1.08); }
-.cta .plain { display: inline-flex; align-items: center; min-height: 44px; }
-
-.sec { padding-block: var(--s-16); border-top: 1px solid var(--line); }
-.sec-head { max-width: 680px; }
-.eyebrow { display: block; margin-bottom: var(--s-3); font-size: var(--t-small); font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
-.sec-head .lead { color: var(--ink-2); margin-top: var(--s-4); }
-
-/* three things */
-.three { list-style: none; margin: var(--s-12) 0 0; padding: 0; display: grid; gap: var(--s-12); }
-.three li { display: grid; gap: var(--s-4); align-content: start; }
-.three .new { display: inline-block; font-size: var(--t-small); font-weight: 600; color: var(--accent); }
-.three p { color: var(--ink-2); }
-
-/* steps */
-.steps { list-style: none; margin: var(--s-12) 0 0; padding: 0; display: grid; gap: var(--s-8); counter-reset: step; }
-.steps li { counter-increment: step; display: grid; gap: var(--s-3); align-content: start; }
-.steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-weight: 700; }
-.steps p { color: var(--ink-2); }
-.note { margin-top: var(--s-12); padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); max-width: 680px; }
-.note h3 { font-size: var(--t-body); }
-.note p { color: var(--ink-2); margin-top: var(--s-2); }
-
-/* pictures: app captures stay framed and are never retouched */
-.shot { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); width: min(100%, 280px); }
-.crop { aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); max-width: 320px; }
-.crop img { width: 100%; height: 100%; object-fit: cover; }
-.three .shot { justify-self: center; }
-
-/* list of terms */
-.terms { margin: var(--s-12) 0 0; display: grid; gap: var(--s-6) var(--s-12); }
-.terms div { border-top: 1px solid var(--line); padding-top: var(--s-4); }
-.terms dt { font-weight: 600; }
-.terms dd { margin: var(--s-2) 0 0; color: var(--ink-2); max-width: 52ch; }
-
-/* in the app: compact frames */
-.frames { margin: var(--s-12) 0 0; display: grid; gap: var(--s-12); }
-.frame { display: grid; gap: var(--s-4); align-content: start; }
-.frame p { color: var(--ink-2); }
-.frame .shot { width: min(100%, 220px); }
-.frame .crop { max-width: 220px; }
-.three .shot { width: min(100%, 240px); }
-
-/* levels */
-.levels { list-style: none; margin: var(--s-12) 0 0; padding: 0; display: grid; gap: var(--s-6); }
-.level { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--s-6); }
-.level h3 { margin-bottom: var(--s-3); }
-.level.top-level { border-color: var(--accent); }
-.level ul { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
-.level li + li { margin-top: var(--s-1); }
-.after { margin-top: var(--s-8); max-width: 680px; color: var(--ink-2); }
-
-/* the Prompt Deck, redrawn in CSS (the site's signature; its plate is dark in both themes, like the keyboard) */
-.deck-figure { margin: var(--s-12) auto 0; max-width: 680px; }
-.deck { background: linear-gradient(180deg, #100A12 0%, #0C050C 18%, #000507 100%); border: 1px solid #1B1426; border-radius: 12px; padding: var(--s-3); }
-.chips { list-style: none; margin: 0 0 var(--s-3); padding: 0; display: flex; gap: var(--s-2); flex-wrap: nowrap; overflow: hidden; }
-.chips li { flex: none; white-space: nowrap; font-size: 0.8rem; line-height: 1; padding: 7px 10px; border-radius: 6px;
-  background: #171223; color: #AAB3C2; border: 1.5px solid transparent; }
-.chips li.add { background: transparent; border-color: #45DE9E; color: #45DE9E; font-weight: 600; }
-.chips li.add::before { content: "+ "; }
-.chips li.sel { background: #45DE9E; border-color: #45DE9E; color: #080B14; font-weight: 600; }
-@media (max-width: 639px) { .chips { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); } }
-.pads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-2); }
-.pad { position: relative; aspect-ratio: 1 / 1; border-radius: 12px; background: #141020; border: 1px solid #1E1730; overflow: hidden; }
-.pad img { width: 100%; height: 100%; object-fit: cover; }
-.pad.cap img { width: 78%; height: 78%; margin: 11%; object-fit: contain; opacity: .9; }
-.pad.label { display: flex; align-items: center; justify-content: center; text-align: center; color: #F7F9FC;
-  font-family: ui-rounded, "SF Pro Rounded", var(--font); font-weight: 800; font-size: clamp(0.55rem, 2.2vw, 1.05rem); line-height: 1.02; padding: 4%; }
-.cap-blue    { background: radial-gradient(90% 90% at 50% 40%, #1D4986 0%, #081D34 100%); border-color: #153F73; }
-.cap-green   { background: radial-gradient(90% 90% at 50% 40%, #136C60 0%, #042C24 100%); border-color: #0A654B; }
-.cap-ember   { background: radial-gradient(90% 90% at 50% 40%, #753428 0%, #2E140B 100%); border-color: #73280E; }
-.cap-purple  { background: radial-gradient(90% 90% at 50% 40%, #552D86 0%, #201234 100%); border-color: #512273; }
-.cap-magenta { background: radial-gradient(90% 90% at 50% 40%, #6C246F 0%, #2A0D2A 100%); border-color: #69175A; }
-.cap-cyan    { background: radial-gradient(90% 90% at 50% 40%, #18677F 0%, #062A31 100%); border-color: #0F5F6B; }
-.cap-indigo  { background: radial-gradient(90% 90% at 50% 40%, #383486 0%, #141434 100%); border-color: #322973; }
-.cap-crimson { background: radial-gradient(90% 90% at 50% 40%, #75213E 0%, #2E0C15 100%); border-color: #731426; }
-.cap-apricot { background: radial-gradient(90% 90% at 50% 40%, #754834 0%, #2E1D11 100%); border-color: #733E1B; }
-.cap-amber   { background: radial-gradient(90% 90% at 50% 40%, #755F2E 0%, #2E270E 100%); border-color: #735715; }
-.cap-lime    { background: radial-gradient(90% 90% at 50% 40%, #3E6C33 0%, #162C10 100%); border-color: #38651A; }
-/* one pad lit, as on the keyboard; no motion */
-.pad.cap.on { background: radial-gradient(70% 70% at 50% 42%, #FCD26E 0%, #F46300 48%, #7C250E 100%); border-color: #7C250E;
-  box-shadow: 0 0 14px 1px rgba(244, 99, 0, 0.35), 0 0 6px 0 rgba(252, 210, 110, 0.45); overflow: visible; }
-.pad.cap.on img { opacity: 1; }
-.deck-figure figcaption { color: var(--ink-2); font-size: var(--t-small); margin-top: var(--s-3); text-align: center; text-wrap: balance; }
-
-@media (min-width: 720px) {
-  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8); }
-  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-8); }
-  .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-12) var(--s-8); }
-  .levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .deck { padding: var(--s-4); }
-}
-@media (min-width: 960px) {
-  .sec { padding-block: var(--s-24); }
-  .hero { padding-top: var(--s-16); }
-  .frames { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-</style>
+<link rel="stylesheet" href="assets/pl-site.css">
 </head>
-<body id="top">
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="wrap top">
-  <a class="lockup" href="#top">
-    <img src="assets/icon-256.png" width="32" height="32" alt="">
-    <span>PromptLux</span>
-  </a>
-  <nav aria-label="Site">
-    <ul role="list">
-      <li><a href="#what">What it does</a></li>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#levels">Levels</a></li>
-      <li><a href="support.html">Support</a></li>
-    </ul>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="assets/img/icon-96.webp" width="30" height="30" alt="">PromptLux</a>
+  <label class="flurry"><input type="checkbox" id="snow" aria-label="Snow and lights" checked><span class="tick" aria-hidden="true"></span><span class="t">Snow</span></label>
+  <input class="menu-i" type="checkbox" id="menu"><label class="menu-b" for="menu">Menu</label>
+  <nav class="nav" aria-label="Main">
+    <a href="#how">How it works</a><a href="christmas/">Christmas deck</a><a href="#looks">Looks</a><a href="#levels">Levels</a><a href="support.html">Support</a>
   </nav>
 </header>
-
 <main id="main">
-
-  <section class="hero wrap" aria-labelledby="h1">
-    <h1 id="h1">A new interface to prompt AI.</h1>
-    <p class="line">PromptLux puts your best prompts on your iPhone keyboard as pads: tap one, and it inserts the whole prompt where you type.</p>
-    <div class="cta">
-      <a class="button" href="https://apps.apple.com/app/id6804645659">Get PromptLux on the App Store</a>
-      <a class="plain" href="#how">How it works</a>
+<section class="hero" aria-labelledby="h1">
+  <div class="sky" aria-hidden="true"><i class="st"></i><i class="fl a"></i><i class="fl b"></i></div>
+<div class="string" aria-hidden="true"></div>
+  <div class="wrap stage">
+    <i class="moon" aria-hidden="true"></i>
+    <div class="say">
+      <div class="words">
+        <p class="eyebrow"><i class="i-crystal" aria-hidden="true"></i><a href="christmas/">Now on the pads: the Christmas deck</a></p>
+        <h1 class="drawn" id="h1"><span class="sr">Stop retyping. Tap a prompt.</span><svg class="hl" style="--w:24" viewBox="0 0 24 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M1 2h4v1h-4zM6 2h5v1h-5zM13 2h3v1h-3zM18 2h4v1h-4zM0 3h1v2h-1zM8 3h1v6h-1zM12 3h1v5h-1zM16 3h1v5h-1zM18 3h1v2h-1zM22 3h1v2h-1zM1 5h3v1h-3zM18 5h4v1h-4zM4 6h1v2h-1zM18 6h1v3h-1zM0 8h4v1h-4zM13 8h3v1h-3z"></path></g><path fill="#E9ECFA" d="M1 2h4v1h-4zM6 2h5v1h-5zM13 2h3v1h-3zM18 2h4v1h-4zM0 3h1v2h-1zM8 3h1v6h-1zM12 3h1v5h-1zM16 3h1v5h-1zM18 3h1v2h-1zM22 3h1v2h-1zM1 5h3v1h-3zM18 5h4v1h-4zM4 6h1v2h-1zM18 6h1v3h-1zM0 8h4v1h-4zM13 8h3v1h-3z"></path><g class="cap"><path fill="#CFE0FF" d="M1 0h2v1h-2zM10 0h1v1h-1zM19 0h2v1h-2zM1 1h3v1h-3zM6 1h5v1h-5zM15 1h1v1h-1zM18 1h4v1h-4z"></path></g></svg><svg class="hl" style="--w:48" viewBox="0 0 48 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M0 2h4v1h-4zM6 2h5v1h-5zM12 2h5v1h-5zM18 2h1v2h-1zM22 2h1v2h-1zM24 2h4v1h-4zM30 2h3v1h-3zM34 2h1v1h-1zM38 2h1v4h-1zM41 2h4v1h-4zM0 3h1v2h-1zM4 3h1v2h-1zM6 3h1v2h-1zM14 3h1v6h-1zM24 3h1v2h-1zM28 3h1v2h-1zM31 3h1v5h-1zM34 3h2v1h-2zM40 3h1v5h-1zM19 4h1v1h-1zM21 4h1v1h-1zM34 4h1v5h-1zM36 4h1v2h-1zM0 5h4v1h-4zM6 5h4v1h-4zM20 5h1v4h-1zM24 5h4v1h-4zM43 5h2v1h-2zM0 6h1v3h-1zM2 6h1v1h-1zM6 6h1v2h-1zM24 6h1v3h-1zM37 6h2v1h-2zM44 6h1v2h-1zM3 7h1v1h-1zM38 7h1v2h-1zM4 8h1v1h-1zM6 8h5v1h-5zM30 8h3v1h-3zM41 8h4v1h-4zM46 8h1v1h-1z"></path></g><path fill="#E9ECFA" d="M0 2h4v1h-4zM6 2h5v1h-5zM12 2h5v1h-5zM18 2h1v2h-1zM22 2h1v2h-1zM24 2h4v1h-4zM30 2h3v1h-3zM34 2h1v1h-1zM38 2h1v4h-1zM41 2h4v1h-4zM0 3h1v2h-1zM4 3h1v2h-1zM6 3h1v2h-1zM14 3h1v6h-1zM24 3h1v2h-1zM28 3h1v2h-1zM31 3h1v5h-1zM34 3h2v1h-2zM40 3h1v5h-1zM19 4h1v1h-1zM21 4h1v1h-1zM34 4h1v5h-1zM36 4h1v2h-1zM0 5h4v1h-4zM6 5h4v1h-4zM20 5h1v4h-1zM24 5h4v1h-4zM43 5h2v1h-2zM0 6h1v3h-1zM2 6h1v1h-1zM6 6h1v2h-1zM24 6h1v3h-1zM37 6h2v1h-2zM44 6h1v2h-1zM3 7h1v1h-1zM38 7h1v2h-1zM4 8h1v1h-1zM6 8h5v1h-5zM30 8h3v1h-3zM41 8h4v1h-4zM46 8h1v1h-1z"></path><g class="cap"><path fill="#CFE0FF" d="M1 0h2v1h-2zM10 0h1v1h-1zM38 0h1v2h-1zM0 1h4v1h-4zM6 1h5v1h-5zM12 1h1v1h-1zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h4v1h-4zM30 1h1v1h-1zM34 1h1v1h-1zM42 1h3v1h-3z"></path></g></svg><i class="br"></i><svg class="hl" style="--w:18" viewBox="0 0 18 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M0 2h5v1h-5zM7 2h3v1h-3zM12 2h4v1h-4zM2 3h1v6h-1zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h1v2h-1zM16 3h1v2h-1zM6 4h1v2h-1zM10 4h1v2h-1zM12 5h4v1h-4zM6 6h5v1h-5zM12 6h1v3h-1zM6 7h1v2h-1zM10 7h1v2h-1z"></path></g><path fill="#FF9A3D" d="M0 2h5v1h-5zM7 2h3v1h-3zM12 2h4v1h-4zM2 3h1v6h-1zM6 3h2v1h-2zM9 3h2v1h-2zM12 3h1v2h-1zM16 3h1v2h-1zM6 4h1v2h-1zM10 4h1v2h-1zM12 5h4v1h-4zM6 6h5v1h-5zM12 6h1v3h-1zM6 7h1v2h-1zM10 7h1v2h-1z"></path><g class="cap"><path fill="#CFE0FF" d="M1 0h2v1h-2zM0 1h4v1h-4zM7 1h3v1h-3zM12 1h1v1h-1zM15 1h1v1h-1z"></path></g></svg><svg class="hl" style="--w:6" viewBox="0 0 6 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M1 2h3v1h-3zM0 3h2v1h-2zM3 3h2v1h-2zM0 4h1v2h-1zM4 4h1v2h-1zM0 6h5v1h-5zM0 7h1v2h-1zM4 7h1v2h-1z"></path></g><path fill="#FF9A3D" d="M1 2h3v1h-3zM0 3h2v1h-2zM3 3h2v1h-2zM0 4h1v2h-1zM4 4h1v2h-1zM0 6h5v1h-5zM0 7h1v2h-1zM4 7h1v2h-1z"></path><g class="cap"><path fill="#CFE0FF" d="M1 0h2v1h-2zM1 1h3v1h-3z"></path></g></svg><svg class="hl" style="--w:38" viewBox="0 0 38 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M0 2h4v1h-4zM6 2h4v1h-4zM13 2h3v1h-3zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h4v1h-4zM30 2h5v1h-5zM0 3h1v2h-1zM4 3h1v2h-1zM6 3h1v2h-1zM10 3h1v2h-1zM12 3h1v5h-1zM16 3h1v5h-1zM18 3h2v1h-2zM21 3h2v1h-2zM24 3h1v2h-1zM28 3h1v2h-1zM32 3h1v6h-1zM18 4h1v5h-1zM20 4h1v2h-1zM22 4h1v5h-1zM0 5h4v1h-4zM6 5h4v1h-4zM24 5h4v1h-4zM0 6h1v3h-1zM6 6h1v3h-1zM8 6h1v1h-1zM24 6h1v3h-1zM9 7h1v1h-1zM10 8h1v1h-1zM13 8h3v1h-3zM36 8h1v1h-1z"></path></g><path fill="#FF9A3D" d="M0 2h4v1h-4zM6 2h4v1h-4zM13 2h3v1h-3zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h4v1h-4zM30 2h5v1h-5zM0 3h1v2h-1zM4 3h1v2h-1zM6 3h1v2h-1zM10 3h1v2h-1zM12 3h1v5h-1zM16 3h1v5h-1zM18 3h2v1h-2zM21 3h2v1h-2zM24 3h1v2h-1zM28 3h1v2h-1zM32 3h1v6h-1zM18 4h1v5h-1zM20 4h1v2h-1zM22 4h1v5h-1zM0 5h4v1h-4zM6 5h4v1h-4zM24 5h4v1h-4zM0 6h1v3h-1zM6 6h1v3h-1zM8 6h1v1h-1zM24 6h1v3h-1zM9 7h1v1h-1zM10 8h1v1h-1zM13 8h3v1h-3zM36 8h1v1h-1z"></path><g class="cap"><path fill="#CFE0FF" d="M1 0h2v1h-2zM0 1h4v1h-4zM6 1h4v1h-4zM15 1h1v1h-1zM18 1h1v1h-1zM24 1h4v1h-4zM30 1h1v1h-1zM33 1h2v1h-2z"></path></g></svg><i class="br"></i></h1>
+        <p class="lead">PromptLux is an iPhone keyboard with your AI prompts on its pads. One tap inserts the whole prompt, right where you type.</p>
+      </div>
+      <p class="cta"><a class="btn" href="https://apps.apple.com/app/id6804645659">Get PromptLux on the App Store</a></p>
     </div>
-    <figure class="deck-figure">
-      <div class="deck" role="img" aria-label="The Prompt Deck keyboard with the Everyday deck: an Add button and the deck chips Everyday, Studio and Short Messages above 24 pads in four rows of six: story pictures, key-art pads, luminous glyphs on neon caps and four label caps reading TL;DR, ELI5, SAY NO and POST. One pad is lit.">
-        <ul class="chips">
-          <li class="add">Add</li>
-          <li class="sel">Everyday</li>
-          <li>Studio</li>
-          <li>Short Messages</li>
-        </ul>
-        <ul class="pads">
-          <li><div class="pad"><img src="assets/deck/vulpes_through_the_ember_gate.jpg" width="288" height="288" alt=""></div></li>
-          <li><div class="pad cap cap-purple"><img src="assets/glyphs/I65-ember-send.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad cap cap-crimson"><img src="assets/glyphs/I53-tail-rewrite.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad"><img src="assets/deck/cyber_fox_ear_microphone.png" width="144" height="144" alt=""></div></li>
-          <li><div class="pad cap cap-blue"><img src="assets/glyphs/I51-prism-model-switch.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad label cap-amber"><span>TL;DR</span></div></li>
-          <li><div class="pad cap cap-purple"><img src="assets/glyphs/I21-foxglow-light.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad label cap-lime"><span>ELI5</span></div></li>
-          <li><div class="pad"><img src="assets/deck/vulpes_home_signal_dawn_at_the_beacon.jpg" width="288" height="288" alt=""></div></li>
-          <li><div class="pad cap cap-indigo"><img src="assets/glyphs/I54-compact-summarize.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad cap cap-apricot"><img src="assets/glyphs/I52-foxeye-generate-image.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad"><img src="assets/deck/vulpes_the_ice_archive.jpg" width="288" height="288" alt=""></div></li>
-          <li><div class="pad"><img src="assets/deck/cyber_tail_talk.png" width="144" height="144" alt=""></div></li>
-          <li><div class="pad cap cap-magenta"><img src="assets/glyphs/I49-aurora-mixer.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad cap cap-ember"><img src="assets/glyphs/I10-foxeye-camera.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad label cap-green"><span>SAY<br>NO</span></div></li>
-          <li><div class="pad"><img src="assets/deck/vulpes_hydroponic_night.jpg" width="288" height="288" alt=""></div></li>
-          <li><div class="pad cap cap-cyan"><img src="assets/glyphs/I37-sentinel-shield.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad cap cap-indigo"><img src="assets/glyphs/I29-foxday-calendar.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad"><img src="assets/deck/vulpes_the_magnetic_orchard.jpg" width="288" height="288" alt=""></div></li>
-          <li><div class="pad cap cap-magenta"><img src="assets/glyphs/I32-terminal-den.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad cap cap-crimson on"><img src="assets/glyphs/I50-prompt-spark.png" width="256" height="256" alt=""></div></li>
-          <li><div class="pad label cap-blue"><span>POST</span></div></li>
-          <li><div class="pad"><img src="assets/deck/vulpes_one_quiet_orbit.jpg" width="288" height="288" alt=""></div></li>
-        </ul>
-      </div>
-      <figcaption>The Prompt Deck keyboard, redrawn for this page. One pad, one prepared prompt.</figcaption>
-    </figure>
-  </section>
-
-  <section id="what" class="sec wrap" aria-labelledby="what-h">
-    <div class="sec-head">
-      <span class="eyebrow">What it does</span>
-      <h2 id="what-h">The prompts that work, the words you need, a reply in the tone you pick.</h2>
-      <p class="lead">PromptLux helps you stay organized, work efficiently, write effectively and get things done fast.</p>
+    <div class="town" aria-hidden="true"><b></b><i class="fir"></i><i class="gift"></i><i class="gift2"></i></div>
+    <div class="play two" id="deck" role="group" aria-label="Try the deck: tap a pad, and its prompt appears in the field">
+  <div class="field">
+    <div class="fbar">
+      <span class="who">Where you type</span>
+      <label class="sw"><input type="checkbox" id="fill"><span class="tick" aria-hidden="true"></span>Fill the variables</label>
     </div>
-    <ul class="three" role="list">
-      <li>
-        <img class="shot" src="assets/shots/v5-keyboard-studio.jpg" width="460" height="1000" loading="lazy" alt="The PromptLux keyboard in a chat: the Studio deck with 24 neon caps in four rows of six, each with a line-drawn glyph, above Undo, Space, the golden key and Return.">
-        <h3>Your prompts as pads on the keyboard.</h3>
-        <p>Save a prompt once and give it a pad. In a compatible app, tap the pad and the PromptLux keyboard inserts the whole prompt. Stop retyping the same prompt: generate content in minutes, not hours.</p>
-      </li>
-      <li>
-        <img class="shot" src="assets/shots/v5-keyboard-short-messages.jpg" width="460" height="1000" loading="lazy" alt="The PromptLux keyboard in a chat: the Short Messages deck with twelve ready texts on pads, such as OMW, HERE, OK! and THANKS, above Undo, Space, the golden key and Return.">
-        <h3>Texts and notes on your keyboard.</h3>
-        <p>The Short Messages deck holds twelve ready texts, and you can add texts of your own. A pad inserts its text; you press send. With PromptLux Pro, notes collect texts you select and insert them as one list.</p>
-      </li>
-      <li>
-        <img class="shot" src="assets/shots/v5-reply-key.jpg" width="460" height="1000" loading="lazy" alt="The Reply panel on the PromptLux keyboard under the message “Can you pick up bread on your way home?”: the tones Friendly, Professional, Warm and Direct and three short answers to choose from.">
-        <h3>A reply in the tone you pick.</h3>
-        <p>The golden key, between Space and Return, opens Reply. Hand it one message, pick Friendly, Professional, Warm or Direct, and read the short draft. A tap inserts it; you press send.</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="how" class="sec wrap" aria-labelledby="how-h">
-    <div class="sec-head">
-      <span class="eyebrow">How it works</span>
-      <h2 id="how-h">Set it up once. Tap from then on.</h2>
+    <div class="qs" tabindex="0" role="region" aria-label="The inserted prompt">
+      <div class="is-x">
+<div class="q first" id="q-c01"><p class="qt" data-verbatim>Card front, calm space</p><p class="qb" data-verbatim>Act as a greeting-card illustrator. Design the front of a Christmas card for <span class="v"><i>{{card_for}}</i><b>family and friends</b></span>. One main motif: <span class="v"><i>{{card_motif}}</i><b>a single snow-covered fir on a hill</b></span>; nothing else competes with it. Medium: <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>. Colours: <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span> and no others. Shape: <span class="v"><i>{{card_shape}}</i><b>portrait 5:7</b></span>. Keep the top third calm and empty, so a greeting can be added later. No lettering, no logos, no border, no people. Keep every important detail well inside the edge, so trimming cannot cut it. Give me one picture in that shape.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c02"><p class="qt" data-verbatim>Matching card set</p><p class="qb" data-verbatim>Design three Christmas card fronts that clearly belong together. Keep these the same in all three: <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>, the colors <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>, the shape <span class="v"><i>{{card_shape}}</i><b>portrait 5:7</b></span> and the main motif <span class="v"><i>{{card_motif}}</i><b>a single snow-covered fir on a hill</b></span>. Change one thing per card, and nothing else: the light. Card one in pale morning snow light, card two at blue dusk, card three by warm candlelight. No lettering, no people, no logos. After the pictures, list in one line what stayed fixed.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c03"><p class="qt" data-verbatim>Card with a greeting line</p><p class="qb" data-verbatim>Design a Christmas card front in <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>, colors <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>, shape <span class="v"><i>{{card_shape}}</i><b>portrait 5:7</b></span>, with <span class="v"><i>{{card_motif}}</i><b>a single snow-covered fir on a hill</b></span> as the one motif. Set exactly this line in plain, calm lettering, centred in the upper third: "<span class="v"><i>{{card_greeting}}</i><b>Warm wishes for the season</b></span>". No other words in the picture, no people, no logos. Spell every letter exactly as given. If you cannot set lettering reliably, leave that space empty and tell me, so I can add the line myself.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c04"><p class="qt" data-verbatim>Winter still life</p><p class="qb" data-verbatim>You are a still-life photographer. Picture: <span class="v"><i>{{winter_scene}}</i><b>gingerbread stars cooling on a wire rack beside a fir sprig</b></span>. Light: <span class="v"><i>{{scene_light}}</i><b>low window light at dusk</b></span>, from a single source. Show honest texture: the grain of wood, the fibres of paper, a few crumbs or a loose thread. Two or three decorative objects at most. Colours: <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>. Format: <span class="v"><i>{{picture_format}}</i><b>portrait 4:5</b></span>. No people, no hands, no lettering, no logos. Mood, in three words: quiet, warm, unhurried.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c05"><p class="qt" data-verbatim>Snowy phone wallpaper</p><p class="qb" data-verbatim>Make a tall phone wallpaper, ratio 9:19.5. Scene: one snow-covered fir on a low hill under a sky of slowly falling snow crystals. Style: <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>. Colours: <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>. Keep the upper third and the lower quarter quiet and plain, because the clock and the icons sit there; place the fir a little below the middle. No lettering, no people, no animals.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c06"><p class="qt" data-verbatim>Picture series, one base</p><p class="qb" data-verbatim>Make four pictures that work as one series. The base stays identical in every picture: style <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>, colors <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>, light <span class="v"><i>{{scene_light}}</i><b>low window light at dusk</b></span>, format <span class="v"><i>{{picture_format}}</i><b>portrait 4:5</b></span>, the same plain surface and the same camera height. Change one thing per picture, the object in the centre, in this order: <span class="v"><i>{{series_objects}}</i><b>a bell, a mitten, a wrapped gift, a candle</b></span>. No people, no hands, no lettering. After the four pictures, write one line naming what you kept fixed.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c07"><p class="qt" data-verbatim>Personal Christmas wish</p><p class="qb" data-verbatim>Write a Christmas greeting to <span class="v o">{{wish_to}}</span>, who is my <span class="v"><i>{{wish_bond}}</i><b>friend</b></span>. Build it in four steps: a warm opening; one real detail we share, <span class="v o">{{wish_detail}}</span>; a wish for the days ahead; a short close. The length must suit <span class="v"><i>{{wish_channel}}</i><b>a handwritten card</b></span>. Plain words, no clichés, no emojis. Give me three versions to choose from: warm, light-hearted, a little more formal. Write in <span class="v"><i>{{language}}</i><b>English</b></span>.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c08"><p class="qt" data-verbatim>Season&#x27;s wish for work</p><p class="qb" data-verbatim>Write a season's greeting from me to <span class="v o">{{wish_to}}</span>, my <span class="v"><i>{{wish_bond}}</i><b>friend</b></span> at work. Respectful and warm, with no religious wording, so it suits every belief. Thank them for <span class="v o">{{wish_detail}}</span> in one concrete sentence. At most 60 words, written for <span class="v"><i>{{wish_channel}}</i><b>a handwritten card</b></span>. Give two versions: one formal, one more personal. Write in <span class="v"><i>{{language}}</i><b>English</b></span>.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c09"><p class="qt" data-verbatim>Gentle wish, hard year</p><p class="qb" data-verbatim>Write a Christmas message to <span class="v o">{{wish_to}}</span>, my <span class="v"><i>{{wish_bond}}</i><b>friend</b></span>, who is going through <span class="v o">{{wish_situation}}</span>. No forced cheer, no advice, no sayings about reasons. Name the hard time plainly and kindly, mention <span class="v o">{{wish_detail}}</span>, offer one concrete thing I can do, and close softly. Short enough for <span class="v"><i>{{wish_channel}}</i><b>a handwritten card</b></span>. Give two versions, one very short. Write in <span class="v"><i>{{language}}</i><b>English</b></span>.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c10"><p class="qt" data-verbatim>Backward plan to the day</p><p class="qb" data-verbatim>Be a calm household planner. Today is <span class="v o">{{plan_today}}</span>; everything has to be ready on <span class="v"><i>{{plan_day}}</i><b>24 December</b></span>. We are <span class="v"><i>{{plan_people}}</i><b>4</b></span> people with a budget of <span class="v"><i>{{plan_budget}}</i><b>a modest budget</b></span>. Already done: <span class="v"><i>{{plan_done}}</i><b>nothing yet</b></span>. Plan backwards from the day: week by week, then day by day for the last five days. Group the tasks under gifts, post, food, home, travel and rest. Each task small enough to do in one sitting. Mark the tasks people often forget. Leave a buffer and one rest slot each week, and nothing above the budget. Answer as a checklist with ☐ boxes and a heading per week, and put one line at the top: what to do today.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c11"><p class="qt" data-verbatim>Gift list in budget</p><p class="qb" data-verbatim>Help me plan Christmas gifts. The people: <span class="v o">{{gift_people}}</span>. Total budget: <span class="v"><i>{{plan_budget}}</i><b>a modest budget</b></span>. For each person suggest three ideas in different directions: something useful, something to do together, something handmade. Give a rough cost for each idea and keep the total inside the budget, with a running sum. Name no shops or brands. Answer as a table: person · idea · rough cost · why it fits. Below it, list what should be ordered early because delivery takes time.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c12"><p class="qt" data-verbatim>Cooking timetable</p><p class="qb" data-verbatim>Make an hour-by-hour cooking plan for <span class="v"><i>{{plan_day}}</i><b>24 December</b></span>. Menu: <span class="v o">{{xmas_menu}}</span>. We eat at <span class="v"><i>{{meal_time}}</i><b>6 pm</b></span>. Kitchen: <span class="v"><i>{{kitchen_kit}}</i><b>one oven and four hobs</b></span>. Work backwards from the meal: what goes in when, what can be prepared the day before, and where two dishes compete for the oven or the hob. Include laying the table and one short break for the cook. Answer as a timeline (time · task · who), then a list for the evening before.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c13"><p class="qt" data-verbatim>Find cookie recipes</p><p class="qb" data-verbatim>Search the internet for published recipes for <span class="v"><i>{{bake_item}}</i><b>spiced shortbread stars</b></span>. If you cannot search the internet in this chat, say so in your opening sentence and stop; do not write a recipe from memory. Find three recipes on different recipe pages, preferring tested recipes or ones with many reviews, ideally from <span class="v o">{{xmas_region}}</span>. Needs: <span class="v"><i>{{diet_needs}}</i><b>no restrictions</b></span>. My level and time: <span class="v"><i>{{kitchen_level}}</i><b>beginner, about two hours</b></span>. For each recipe give the web address, the site and the author if shown. Keep amounts, temperatures and times exactly as the source states them; where a value is missing, write "not stated". Flag anything that looks wrong, such as an odd baking time. Answer with a comparison table (name · link · time · difficulty · why), then the one you recommend in short form, in <span class="v"><i>{{xmas_units}}</i><b>metric units (grams, millilitres, degrees Celsius)</b></span>, with its link, so I can check the original.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c14"><p class="qt" data-verbatim>Find a festive main dish</p><p class="qb" data-verbatim>Search the internet for published recipes for <span class="v"><i>{{meal_idea}}</i><b>a festive vegetable main dish</b></span> for <span class="v"><i>{{plan_people}}</i><b>4</b></span> people. If you cannot search the internet in this chat, tell me at once and stop, rather than inventing a recipe. Needs: <span class="v"><i>{{diet_needs}}</i><b>no restrictions</b></span>. My level and time: <span class="v"><i>{{kitchen_level}}</i><b>beginner, about two hours</b></span>. Prefer recipe pages from <span class="v o">{{xmas_region}}</span>. Give three options, each with its web address and site, amounts and times exactly as published, and "not stated" where something is missing. Answer with a short comparison, then a shopping list for the option I like, scaled to <span class="v"><i>{{plan_people}}</i><b>4</b></span> people in <span class="v"><i>{{xmas_units}}</i><b>metric units (grams, millilitres, degrees Celsius)</b></span> and grouped by shop section. Mark any scaling you did yourself.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c15"><p class="qt" data-verbatim>Check a recipe I found</p><p class="qb" data-verbatim>Here is a Christmas recipe I found, with its web address if I have it: <span class="v o">{{found_recipe}}</span>. Search the internet and compare it with two other published recipes for the same dish. If you cannot search the internet in this chat, say so plainly and check just the inner logic of the recipe text. Check the amounts, the oven temperature and the times; never change a number without telling me. Answer: a one-line verdict, a list of doubts with the reason for each, and the addresses of the recipes you compared.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c16"><p class="qt" data-verbatim>Tidy my family recipes</p><p class="qb" data-verbatim>Act as a careful cookbook editor. Here are my recipes: <span class="v o">{{book_recipes}}</span>. For each one, keep the original wording exactly as written. Below it, add a clear version with exact amounts in <span class="v"><i>{{xmas_units}}</i><b>metric units (grams, millilitres, degrees Celsius)</b></span>, the oven temperature and numbered steps. Mark vague words such as "a little" or "until done" and ask me what they mean. Never add an ingredient that is not there, and keep the names of people as given. Then ask me for one short memory to go with each recipe. Answer as a table: title · serves · ingredients · steps · open questions.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c17"><p class="qt" data-verbatim>Recipe book page plan</p><p class="qb" data-verbatim>Act as a book designer. Plan a Christmas recipe book called "<span class="v"><i>{{book_title}}</i><b>Our Christmas Kitchen</b></span>", made as <span class="v"><i>{{book_format}}</i><b>a printed A5 booklet</b></span>. Give the page order: cover, dedication, contents, chapter openers, recipe pages, a page of measures and conversions, and blank pages for new recipes. Draw one recipe page template with fixed places for title, story line, ingredients, steps, notes and picture. Add a style sheet: one decorative type for headings, one clean type for the text, three colors from <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>, and one rule for small ornaments. Text never smaller than 10 pt in print; ornaments sit small in the corners, never behind the method. Answer as a numbered page plan and a short style sheet.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c18"><p class="qt" data-verbatim>Recipe book cover picture</p><p class="qb" data-verbatim>Make a cover picture for a Christmas recipe book. Show <span class="v"><i>{{cover_motif}}</i><b>a tin of spiced biscuits, a rolling pin and a sprig of holly</b></span> as a flat lay seen from straight above, on a floured wooden board. Style: <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>. Colours: <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>. Portrait format, 3:4. Keep a clear, calm band across the top quarter for the title, which I will set myself in a layout tool: no lettering in the picture. No people, no hands, no logos.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c19"><p class="qt" data-verbatim>Repeat tile for wrapping</p><p class="qb" data-verbatim>Act as a surface-pattern designer. Make one repeating tile for <span class="v"><i>{{design_product}}</i><b>wrapping paper</b></span>. Motif: <span class="v"><i>{{design_motif}}</i><b>small holly sprigs and eight-point paper stars</b></span>. Style: <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>. Colour roles, all from <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>: one for the ground, one for the main motif, one as a small accent. Repeat: <span class="v"><i>{{design_repeat}}</i><b>half-drop</b></span>. Medium density, with calm space between the motifs. The edges must join without a visible seam. No lettering, no people, no brand marks, no characters from films or books. Answer with the tile and one line on how it repeats.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c20"><p class="qt" data-verbatim>Sheet of gift tags</p><p class="qb" data-verbatim>Design a print sheet of six gift tags, two rows of three, each a round-cornered rectangle with a small hole marked at the top. Style: <span class="v"><i>{{xmas_style}}</i><b>paper cut with soft grain</b></span>. Colours: <span class="v"><i>{{xmas_palette}}</i><b>deep fir green, berry red and soft winter white</b></span>. Give each tag a different motif from the shared tradition: a fir, a bell, a snow crystal, a mitten, a wrapped gift, a bauble. Keep a blank writing area on every tag. No lettering, no people, no logos. Even spacing, with cut lines visible but light.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c21"><p class="qt" data-verbatim>Design looks this season</p><p class="qb" data-verbatim>You are a seasonal design consultant. Describe three design directions in fashion this Christmas season for <span class="v"><i>{{design_product}}</i><b>wrapping paper</b></span>. For each: a name of your own, the colors and their roles, materials and finishes, motifs, the type style, and one ready picture prompt I can use in my picture tool. Base it on this season, not on earlier years. If you can search the internet, add a dated source for each direction; if you cannot, say that the directions are your own estimate. No brand marks, no film characters. Answer as three short blocks.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c22"><p class="qt" data-verbatim>What is rising now</p><p class="qb" data-verbatim>Act as a trend analyst who works from dated evidence. Search the internet for Christmas-season topics that are rising in <span class="v o">{{xmas_region}}</span> over the last <span class="v"><i>{{trend_period}}</i><b>14 days</b></span> in <span class="v o">{{my_field}}</span>. If you cannot search the internet in this chat, say so and stop. Give 5 to 8 trends, strongest at the top. For each: a name, what it is, the evidence with a date and a link, and whether that evidence is measured (search interest, counts) or reported (articles, opinion). Invent no numbers. End with what you could not verify.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c23"><p class="qt" data-verbatim>Ideas from one trend</p><p class="qb" data-verbatim>Here is a seasonal trend: <span class="v o">{{trend_name}}</span>. Turn it into content ideas for <span class="v"><i>{{my_audience}}</i><b>people who follow my work</b></span> in <span class="v o">{{my_field}}</span>. Give five ideas, each with a hook line under 12 words, the format, the day in December that suits it, and what I need to prepare. Make one of them a countdown, one a look back at the year, and one a before-and-after. Keep it honest: no made-up reviews, no invented figures.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c24"><p class="qt" data-verbatim>December content calendar</p><p class="qb" data-verbatim>Plan my posts from <span class="v o">{{plan_today}}</span> to 31 December for <span class="v o">{{my_field}}</span> in <span class="v o">{{xmas_region}}</span>. Rhythm: <span class="v"><i>{{post_rhythm}}</i><b>three times a week</b></span>. Week by week, choose themes that fit the moment: the gift weeks, the last days for posting parcels, the quiet days after the 25th, the look back at the year. If you can search the internet, check this year's public holidays and last delivery dates in <span class="v o">{{xmas_region}}</span> and give the links; if you cannot, mark them "to check". Answer as a table: date · theme · format · hook · what to prepare.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-c00"><p class="qt">Empty field</p><p class="qb"><span class="caret"></span></p><p class="qn">Tap a pad</p></div>
+      </div>
+      <div class="is-e">
+<div class="q" id="q-e01"><p class="qt" data-verbatim>Story starter</p><p class="qb" data-verbatim>Write the first 200 words of a <span class="v o">{{genre}}</span> story featuring <span class="v o">{{character}}</span>. Start mid-scene, no prologue, end on a small mystery.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e02"><p class="qt" data-verbatim>Professional email</p><p class="qb" data-verbatim>Write a <span class="v"><i>{{tone}}</i><b>clear and friendly</b></span> email to <span class="v o">{{recipient}}</span> about <span class="v o">{{topic}}</span>. Structure: one-line context, the ask in bold, next step with a date. Max 120 words, no filler phrases.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e03"><p class="qt" data-verbatim>Fix grammar &amp; tone</p><p class="qb" data-verbatim>Correct the grammar, spelling and punctuation of the text below. Keep my wording, voice and formatting — change only what is wrong. Return the corrected text, then one short line listing what you changed.<br><br>Text:<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e04"><p class="qt" data-verbatim>Meeting minutes → actions</p><p class="qb" data-verbatim>Turn these raw meeting notes into: (1) a 3-sentence summary, (2) a table of action items with owner and due date, (3) open questions. Notes:<br><br><span class="v o">{{notes}}</span><span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e05"><p class="qt" data-verbatim>Translate</p><p class="qb" data-verbatim>Translate the text below into <span class="v"><i>{{language}}</i><b>English</b></span>. Keep names, numbers, formatting and line breaks. Make it sound natural rather than literal; if an idiom has no direct equivalent, use the closest natural one and note it at the end.<br><br>Text:<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e06"><p class="qt" data-verbatim>TL;DR</p><p class="qb" data-verbatim>Give me a TL;DR of the text below for <span class="v"><i>{{audience}}</i><b>a general reader</b></span>: one bold sentence with the main point, then <span class="v"><i>{{n_points}}</i><b>5</b></span> short bullets with the details that matter. No intro, no outro.<br><br>Text:<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e07"><p class="qt" data-verbatim>Explain a concept</p><p class="qb" data-verbatim>Explain <span class="v o">{{topic}}</span> to <span class="v"><i>{{audience}}</i><b>a general reader</b></span> in a <span class="v"><i>{{tone}}</i><b>clear and friendly</b></span> tone. Use one concrete analogy and keep it under 150 words.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e08"><p class="qt" data-verbatim>Explain like I&#x27;m five</p><p class="qb" data-verbatim>Explain this like I'm five: <span class="v o">{{question}}</span><br><br>Use short sentences, one everyday comparison and no jargon. End with a fun fact that makes me say "whoa".<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e09"><p class="qt" data-verbatim>Caption ideas</p><p class="qb" data-verbatim>Write 5 captions for a photo of <span class="v o">{{photo}}</span>: one funny, one heartfelt, one minimal, one that asks a question and one with a pun. Under 15 words each, no hashtags.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e10"><p class="qt" data-verbatim>Summarize a paper</p><p class="qb" data-verbatim>Summarize this paper in <span class="v"><i>{{n_points}}</i><b>5</b></span> bullet points for <span class="v"><i>{{audience}}</i><b>a general reader</b></span>. End with one limitation the authors under-discuss.<br><br><span class="v o">{{paper_text}}</span><span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e11"><p class="qt" data-verbatim>Image prompt builder</p><p class="qb" data-verbatim><span class="v"><i>{{subject}}</i><b>a lighthouse on a sea cliff at dusk</b></span>, <span class="v"><i>{{style}}</i><b>cinematic, photorealistic</b></span>, <span class="v"><i>{{lighting}}</i><b>golden hour</b></span> lighting, shot on 85mm lens, highly detailed, coherent composition<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e12"><p class="qt" data-verbatim>Text adventure</p><p class="qb" data-verbatim>Run a short text adventure set in <span class="v o">{{setting}}</span>. Describe each scene in 3 vivid sentences, offer 3 choices, keep a small inventory, and wait for my answer before continuing.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e13"><p class="qt" data-verbatim>Product on marble</p><p class="qb" data-verbatim><span class="v"><i>{{product}}</i><b>a matte ceramic coffee cup</b></span> on polished white marble, soft diffused studio light, clean reflections, minimal props, generous negative space, premium catalog photography<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e14"><p class="qt" data-verbatim>Make it shorter</p><p class="qb" data-verbatim>Rewrite the text below at about half the length, in <span class="v"><i>{{language}}</i><b>English</b></span>. Keep every fact, number, name and the call to action; cut filler, hedging and repetition.<br><br>Text:<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q first" id="q-e15"><p class="qt" data-verbatim>Cinematic still</p><p class="qb" data-verbatim><span class="v"><i>{{subject}}</i><b>a fox courier crossing a rain-soaked neon street at night</b></span>, cinematic film still, anamorphic lens, <span class="v"><i>{{lighting}}</i><b>moody blue-hour light</b></span>, shallow depth of field, subtle film grain, rich color grade<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e16"><p class="qt" data-verbatim>Say no, kindly</p><p class="qb" data-verbatim>Help me decline this request clearly and kindly: <span class="v o">{{request}}</span>. No made-up excuses and no over-apologizing. Offer one alternative only if there is a real one. Under 80 words.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e17"><p class="qt" data-verbatim>Dinner from my fridge</p><p class="qb" data-verbatim>I have: <span class="v o">{{ingredients}}</span>. Suggest 3 dinners I can cook in under 30 minutes. For each, list the steps and any pantry staple I'd need. Mark the easiest one.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e18"><p class="qt" data-verbatim>Code review checklist</p><p class="qb" data-verbatim>Review the following <span class="v"><i>{{lang}}</i><b>Swift</b></span> code for correctness, readability, and edge cases. List issues by severity.<br><br><span class="v o">{{code}}</span><span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e19"><p class="qt" data-verbatim>Plan my week</p><p class="qb" data-verbatim>Turn the task list below into a realistic plan for my week. Group related tasks, put deep work in the mornings, keep 20% of each day free as buffer, and flag anything I should delegate, shrink or drop.<br><br>Tasks:<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e20"><p class="qt" data-verbatim>Trivia quiz</p><p class="qb" data-verbatim>Create a <span class="v"><i>{{n_questions}}</i><b>10</b></span>-question trivia quiz about <span class="v o">{{theme}}</span>, mixed difficulty, answers hidden at the end. Make one question sneaky.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e21"><p class="qt" data-verbatim>Image to prompt</p><p class="qb" data-verbatim>Describe the image I'm sharing as a reusable image prompt: subject, setting, style, lighting, camera and mood as comma-separated phrases. Then give 3 variations that change only the mood.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e22"><p class="qt" data-verbatim>Prompt improver</p><p class="qb" data-verbatim>Rewrite the following prompt to be clearer and more testable. Keep the intent, add explicit output format, and list 2 edge cases the original ignores.<br><br>PROMPT:<br><span class="v o">{{prompt}}</span><span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e23"><p class="qt" data-verbatim>Professional post</p><p class="qb" data-verbatim>Write a post for a professional network about <span class="v o">{{topic}}</span> for <span class="v"><i>{{audience}}</i><b>a general reader</b></span>. Hook in line 1 (no 'I'm excited to announce'), 3 short takeaways, one honest lesson, end with a question. Max 900 characters.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e24"><p class="qt" data-verbatim>Thank-you note</p><p class="qb" data-verbatim>Write a short, warm thank-you message to <span class="v o">{{name}}</span> for <span class="v o">{{reason}}</span>. Be specific about what they did and why it mattered. No clichés, under 60 words.<span class="caret"></span></p><p class="qn one">Inserted with one tap</p></div>
+<div class="q" id="q-e00"><p class="qt">Empty field</p><p class="qb"><span class="caret"></span></p><p class="qn">Tap a pad</p></div>
+      </div>
     </div>
-    <ol class="steps" role="list">
-      <li>
-        <h3>Add the keyboard</h3>
-        <p>On your iPhone, open Settings › General › Keyboard › Keyboards › Add New Keyboard and choose PromptLux.</p>
-      </li>
-      <li>
-        <h3>Put your prompts on a deck</h3>
-        <p>In the PromptLux app, write a prompt or start from a ready one, mark the parts that change as <code>{{variables}}</code>, and put it on a deck.</p>
-        <div class="crop"><img src="assets/shots/v5-crop-library.jpg" width="680" height="680" loading="lazy" alt="The Prompts tab of the PromptLux app: picture cards of ready prompts, each showing its template with variables and a Use button."></div>
-      </li>
-      <li>
-        <h3>Tap a pad</h3>
-        <p>In a compatible app, switch to the PromptLux keyboard with the globe key and tap a pad. It inserts your prompt. You press send.</p>
-        <div class="crop"><img src="assets/shots/v5-crop-keyboard-everyday.jpg" width="680" height="680" loading="lazy" alt="The PromptLux keyboard with the Everyday deck: deck chips above four rows of six pads, then Undo, Space, the golden key and Return."></div>
-      </li>
-    </ol>
-    <aside class="note" aria-labelledby="novice-h">
-      <h3 id="novice-h">New to custom keyboards?</h3>
-      <p>Your iPhone lets an app add a keyboard of its own. You turn it on once in Settings, then switch to it with the globe key in any text field that accepts custom keyboards, and switch back the same way. Some fields block custom keyboards; there, you use the app.</p>
-    </aside>
-  </section>
-
-  <section id="app" class="sec wrap" aria-labelledby="app-h">
-    <div class="sec-head">
-      <span class="eyebrow">In the app</span>
-      <h2 id="app-h">A control room behind every pad.</h2>
+  </div>
+  <div class="kb">
+    <div class="chips" role="radiogroup" aria-label="Deck">
+      <label class="chip"><input type="radio" name="dk" id="dkx" checked><span>Christmas</span></label>
+      <label class="chip"><input type="radio" name="dk" id="dke"><span>Everyday</span></label>
+      <span class="hint" aria-hidden="true">Tap a pad<i></i></span>
     </div>
-    <div class="frames">
-      <article class="frame">
-        <img class="shot" src="assets/shots/v5-key-designer.jpg" width="460" height="875" loading="lazy" alt="The Key Designer for a pad: a large crimson neon cap with a glowing sparkle glyph, the face choices Neon, Picture, Symbol and Text, and a grid of pad colors.">
-        <h3>Design every pad.</h3>
-        <p>A neon cap in one of twelve colors or your own, with a glyph or a short label; key art; your own picture; a symbol; or styled text.</p>
-      </article>
-      <article class="frame">
-        <img class="shot" src="assets/shots/v5-deck-tab-short-messages.jpg" width="460" height="1000" loading="lazy" alt="The Deck tab with the Short Messages deck: twelve neon pads in two rows above the list of its ready texts.">
-        <h3>Text decks and prompt decks.</h3>
-        <p>A deck holds texts or prompts. Reorder, rename or hide decks with Manage decks. An empty pad can be filled right on the keyboard (saving there needs Full Access).</p>
-      </article>
-      <article class="frame">
-        <div class="crop"><img src="assets/shots/v5-crop-variables.jpg" width="680" height="680" loading="lazy" alt="A prompt's detail page: its template with variables, the hint that edits are saved to History, and the list of variables with a value filled in."></div>
-        <h3>Variables that fill themselves.</h3>
-        <p>Give the changing parts a value, or let them fall back to the collection's default, then the global one. Every change to a prompt's text is kept in version history.</p>
-      </article>
-      <article class="frame">
-        <img class="shot" src="assets/shots/v4-genai.jpg" width="460" height="1000" loading="lazy" alt="An older screen of the app with a Compose an image prompt banner above picture cards of image prompts.">
-        <h3>The right format for each AI tool.</h3>
-        <p>Each prompt knows its target: image tools with their aspect-ratio and exclusion flags, video tools, or plain chat. The keyboard inserts it formatted for that tool.</p>
-      </article>
-      <article class="frame">
-        <img class="shot" src="assets/shots/v5-collections.jpg" width="460" height="1000" loading="lazy" alt="The Collections screen: picture tiles for Work, GenAI, DevOps, Social and Fun, a tile for Short Messages and a New Collection tile.">
-        <h3>Your library, your backup.</h3>
-        <p>Prompts and texts live in collections on your iPhone. Export everything you wrote as one JSON file you own.</p>
-      </article>
-      <article class="frame">
-        <img class="shot" src="assets/shots/v5-composer.jpg" width="460" height="1000" loading="lazy" alt="The Composer's Style step: illustrated tiles such as Photoreal, Cinematic, 3D render, Watercolor, Oil painting and Ink sketch.">
-        <h3>Build visual prompts, block by block.</h3>
-        <p>The Composer walks through styles, settings, lighting, materials and more, with more than 100 built-in blocks. The result is a complete prompt in your library. PromptLux does not generate images.</p>
-      </article>
+    <div class="board x is-x" role="radiogroup" aria-label="The Christmas deck, 24 pads">
+<div class="pad" style="--b:0% 0%;--c:#1E7A4C" data-verbatim><input type="radio" name="px" id="c01" aria-label="Card front, calm space" title="Card front, calm space" checked><span class="g"></span></div>
+<div class="pad" style="--b:20% 0%;--c:#C2283A" data-verbatim><input type="radio" name="px" id="c02" aria-label="Matching card set" title="Matching card set"><span class="g"></span></div>
+<div class="pad" style="--b:40% 0%;--c:#2E6FB0" data-verbatim><input type="radio" name="px" id="c03" aria-label="Card with a greeting line" title="Card with a greeting line"><span class="g"></span></div>
+<div class="pad" style="--b:60% 0%;--c:#E0A030" data-verbatim><input type="radio" name="px" id="c04" aria-label="Winter still life" title="Winter still life"><span class="g"></span></div>
+<div class="pad" style="--b:80% 0%;--c:#0E5A3A" data-verbatim><input type="radio" name="px" id="c05" aria-label="Snowy phone wallpaper" title="Snowy phone wallpaper"><span class="g"></span></div>
+<div class="pad" style="--b:100% 0%;--c:#8A1E38" data-verbatim><input type="radio" name="px" id="c06" aria-label="Picture series, one base" title="Picture series, one base"><span class="g"></span></div>
+<div class="pad" style="--b:0% 33.33%;--c:#2E6FB0" data-verbatim><input type="radio" name="px" id="c07" aria-label="Personal Christmas wish" title="Personal Christmas wish"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:20% 33.33%;--c:#E0A030" data-verbatim><input type="radio" name="px" id="c08" aria-label="Season&#x27;s wish for work" title="Season&#x27;s wish for work"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:40% 33.33%;--c:#0E5A3A" data-verbatim><input type="radio" name="px" id="c09" aria-label="Gentle wish, hard year" title="Gentle wish, hard year"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:60% 33.33%;--c:#8A1E38" data-verbatim><input type="radio" name="px" id="c10" aria-label="Backward plan to the day" title="Backward plan to the day"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:80% 33.33%;--c:#1E7A4C" data-verbatim><input type="radio" name="px" id="c11" aria-label="Gift list in budget" title="Gift list in budget"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:100% 33.33%;--c:#C2283A" data-verbatim><input type="radio" name="px" id="c12" aria-label="Cooking timetable" title="Cooking timetable"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:0% 66.67%;--c:#0E5A3A" data-verbatim><input type="radio" name="px" id="c13" aria-label="Find cookie recipes" title="Find cookie recipes"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:20% 66.67%;--c:#8A1E38" data-verbatim><input type="radio" name="px" id="c14" aria-label="Find a festive main dish" title="Find a festive main dish"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:40% 66.67%;--c:#1E7A4C" data-verbatim><input type="radio" name="px" id="c15" aria-label="Check a recipe I found" title="Check a recipe I found"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:60% 66.67%;--c:#C2283A" data-verbatim><input type="radio" name="px" id="c16" aria-label="Tidy my family recipes" title="Tidy my family recipes"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:80% 66.67%;--c:#2E6FB0" data-verbatim><input type="radio" name="px" id="c17" aria-label="Recipe book page plan" title="Recipe book page plan"><span class="g"></span></div>
+<div class="pad" style="--b:100% 66.67%;--c:#E0A030" data-verbatim><input type="radio" name="px" id="c18" aria-label="Recipe book cover picture" title="Recipe book cover picture"><span class="g"></span></div>
+<div class="pad" style="--b:0% 100%;--c:#1E7A4C" data-verbatim><input type="radio" name="px" id="c19" aria-label="Repeat tile for wrapping" title="Repeat tile for wrapping"><span class="g"></span></div>
+<div class="pad" style="--b:20% 100%;--c:#C2283A" data-verbatim><input type="radio" name="px" id="c20" aria-label="Sheet of gift tags" title="Sheet of gift tags"><span class="g"></span></div>
+<div class="pad" style="--b:40% 100%;--c:#2E6FB0" data-verbatim><input type="radio" name="px" id="c21" aria-label="Design looks this season" title="Design looks this season"><span class="g"></span></div>
+<div class="pad" style="--b:60% 100%;--c:#E0A030" data-verbatim><input type="radio" name="px" id="c22" aria-label="What is rising now" title="What is rising now"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:80% 100%;--c:#0E5A3A" data-verbatim><input type="radio" name="px" id="c23" aria-label="Ideas from one trend" title="Ideas from one trend"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:100% 100%;--c:#8A1E38" data-verbatim><input type="radio" name="px" id="c24" aria-label="December content calendar" title="December content calendar"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
     </div>
-  </section>
-
-  <section id="levels" class="sec wrap" aria-labelledby="levels-h">
-    <div class="sec-head">
-      <span class="eyebrow">Three levels</span>
-      <h2 id="levels-h">The free version, PromptLux Pro and PromptLux Max.</h2>
+    <div class="board e is-e" role="radiogroup" aria-label="The Everyday deck, 24 pads">
+<div class="pad px" style="--b:0% 0%" data-verbatim><input type="radio" name="pe" id="e01" aria-label="Story starter" title="Story starter"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:20% 0%;--c:#B44BFF" data-verbatim><input type="radio" name="pe" id="e02" aria-label="Professional email" title="Professional email"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:40% 0%;--c:#FF2D55" data-verbatim><input type="radio" name="pe" id="e03" aria-label="Fix grammar &amp; tone" title="Fix grammar &amp; tone"><span class="g"></span></div>
+<div class="pad px" style="--b:60% 0%" data-verbatim><input type="radio" name="pe" id="e04" aria-label="Meeting minutes → actions" title="Meeting minutes → actions"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:80% 0%;--c:#2E8CFF" data-verbatim><input type="radio" name="pe" id="e05" aria-label="Translate" title="Translate"><span class="g"></span></div>
+<div class="pad" style="--b:100% 0%;--c:#FFC12E" data-verbatim><input type="radio" name="pe" id="e06" aria-label="TL;DR" title="TL;DR"><span class="g"></span></div>
+<div class="pad" style="--b:0% 33.33%;--c:#B44BFF" data-verbatim><input type="radio" name="pe" id="e07" aria-label="Explain a concept" title="Explain a concept"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:20% 33.33%;--c:#7DE03A" data-verbatim><input type="radio" name="pe" id="e08" aria-label="Explain like I&#x27;m five" title="Explain like I&#x27;m five"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad px" style="--b:40% 33.33%" data-verbatim><input type="radio" name="pe" id="e09" aria-label="Caption ideas" title="Caption ideas"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:60% 33.33%;--c:#6E5BFF" data-verbatim><input type="radio" name="pe" id="e10" aria-label="Summarize a paper" title="Summarize a paper"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:80% 33.33%;--c:#FF8A3D" data-verbatim><input type="radio" name="pe" id="e11" aria-label="Image prompt builder" title="Image prompt builder"><span class="g"></span></div>
+<div class="pad px" style="--b:100% 33.33%" data-verbatim><input type="radio" name="pe" id="e12" aria-label="Text adventure" title="Text adventure"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad px" style="--b:0% 66.67%" data-verbatim><input type="radio" name="pe" id="e13" aria-label="Product on marble" title="Product on marble"><span class="g"></span></div>
+<div class="pad" style="--b:20% 66.67%;--c:#E934C8" data-verbatim><input type="radio" name="pe" id="e14" aria-label="Make it shorter" title="Make it shorter"><span class="g"></span></div>
+<div class="pad" style="--b:40% 66.67%;--c:#FF5A1F" data-verbatim><input type="radio" name="pe" id="e15" aria-label="Cinematic still" title="Cinematic still" checked><span class="g"></span></div>
+<div class="pad" style="--b:60% 66.67%;--c:#16E0A6" data-verbatim><input type="radio" name="pe" id="e16" aria-label="Say no, kindly" title="Say no, kindly"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad px" style="--b:80% 66.67%" data-verbatim><input type="radio" name="pe" id="e17" aria-label="Dinner from my fridge" title="Dinner from my fridge"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:100% 66.67%;--c:#22D3EE" data-verbatim><input type="radio" name="pe" id="e18" aria-label="Code review checklist" title="Code review checklist"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:0% 100%;--c:#6E5BFF" data-verbatim><input type="radio" name="pe" id="e19" aria-label="Plan my week" title="Plan my week"><span class="g"></span></div>
+<div class="pad px" style="--b:20% 100%" data-verbatim><input type="radio" name="pe" id="e20" aria-label="Trivia quiz" title="Trivia quiz"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:40% 100%;--c:#E934C8" data-verbatim><input type="radio" name="pe" id="e21" aria-label="Image to prompt" title="Image to prompt"><span class="g"></span></div>
+<div class="pad" style="--b:60% 100%;--c:#FF2D55" data-verbatim><input type="radio" name="pe" id="e22" aria-label="Prompt improver" title="Prompt improver"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad" style="--b:80% 100%;--c:#2E8CFF" data-verbatim><input type="radio" name="pe" id="e23" aria-label="Professional post" title="Professional post"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
+<div class="pad px" style="--b:100% 100%" data-verbatim><input type="radio" name="pe" id="e24" aria-label="Thank-you note" title="Thank-you note"><span class="g"></span><span class="blank" aria-hidden="true">{}</span></div>
     </div>
-    <ul class="levels" role="list">
-      <li class="level">
-        <h3>The free version</h3>
-        <ul>
-          <li>One prompt deck with 12 pads, one text deck with 6 pads</li>
-          <li>20 of the 33 ready prompts, 6 of the 12 ready texts</li>
-          <li>Room for 10 prompts and 6 texts of your own</li>
-          <li>4 of the 12 looks</li>
-          <li>Reply and Reword</li>
-        </ul>
-      </li>
-      <li class="level">
-        <h3>PromptLux Pro</h3>
-        <ul>
-          <li>Every deck and every pad</li>
-          <li>All ready prompts and texts, the eight offline packs</li>
-          <li>No limit on your own prompts and texts</li>
-          <li>9 of the 12 looks</li>
-          <li>Four notes on the keyboard, 5 texts each</li>
-        </ul>
-      </li>
-      <li class="level top-level">
-        <h3>PromptLux Max</h3>
-        <ul>
-          <li>Everything in PromptLux Pro</li>
-          <li>All 12 looks, with three calm looks of its own</li>
-          <li>Notes of 10 texts, and 6 notes of your own</li>
-        </ul>
-      </li>
-    </ul>
-    <div class="after">
-      <p>PromptLux Pro comes as a monthly plan, with the first week free for new subscribers, or as a one-time purchase. The monthly plan renews automatically until you cancel it. PromptLux Max is bought once. The App Store shows the price for your country.</p>
-      <p>Pads beyond your level stay on the deck, grayed out; nothing in your library is deleted when a plan ends. If you bought PromptLux before version 1.2, you keep PromptLux Pro.</p>
+    <div class="keys">
+      <label class="key undo is-x"><input type="radio" name="px" id="c00" aria-label="Undo: empty the field"><i class="i-undo"></i>Undo</label>
+      <label class="key undo is-e"><input type="radio" name="pe" id="e00" aria-label="Undo: empty the field"><i class="i-undo"></i>Undo</label>
+      <span class="key" aria-hidden="true">Space</span>
+      <span class="key gold" aria-hidden="true"><i class="i-spark"></i></span>
+      <span class="key" aria-hidden="true">Return</span>
+      <span class="key" aria-hidden="true"><i class="i-hide"></i></span>
     </div>
-  </section>
-
-  <section id="details" class="sec wrap" aria-labelledby="details-h">
-    <div class="sec-head">
-      <span class="eyebrow">Details</span>
-      <h2 id="details-h">Packs, styles, export.</h2>
+  </div>
+</div>
+    <div class="under">
+      <p>The Christmas deck is part of PromptLux Pro and PromptLux Max, which you buy in the app. The free version opens half of the Everyday deck.</p>
+      <p>Here, each tap shows one prompt. On your iPhone, its ready values are filled in. For iPhone with iOS 26 or later.</p>
     </div>
-    <dl class="terms">
-      <div>
-        <dt>Eight offline packs</dt>
-        <dd>Code &amp; Dev, Image Editing, Image Generation, Video Generation, Visual Styles, Work &amp; Office, Writing &amp; Text and Short Messages come with the app. Adding a pack is part of PromptLux Pro.</dd>
+  </div>
+  <div class="street" aria-hidden="true"></div>
+</section>
+<section class="wrap" id="what" aria-label="What you get">
+  <ul class="points">
+    <li><img class="sign" src="assets/px/sign-tap.svg" width="48" height="48" loading="lazy" alt=""><h2>One tap, whole prompt</h2><p>In a compatible app, a pad inserts its prompt right where you type. You read it and press send. Your own AI tool does the rest.</p></li>
+    <li><img class="sign" src="assets/px/sign-blanks.svg" width="48" height="48" loading="lazy" alt=""><h2>Save it once, tap it again</h2><p>Keep the prompts that work. Mark the parts that change as <code>{{variables}}</code>, fill them in the app, and the pad inserts the finished prompt.</p></li>
+    <li><img class="sign" src="assets/px/sign-dress.svg" width="48" height="48" loading="lazy" alt=""><h2>A deck that looks like yours</h2><p>Neon signs, pixel-art icons, your own pictures: dress every pad. Then pick one of 18 looks for the whole keyboard.</p></li>
+  </ul>
+</section>
+<section class="sec wrap" id="how" aria-labelledby="h-how">
+  <h2 id="h-how">Three taps write a picture prompt.</h2>
+  <p class="intro">Each pad holds one part: who, where, which style. Tap them in a row, and the whole prompt is in the text field. You press send, and your image tool makes the picture.</p>
+  <div class="duo">
+    <figure class="film"><div class="frame"><video src="assets/film/film-three-taps.mp4" poster="assets/film/film-three-taps-poster.webp" width="640" height="1390" controls muted playsinline preload="none" aria-label="Three taps, one prompt. The New Prompt sheet of PromptLux in black and gold: the finished prompt about a fox pilot is in the field, above a deck whose top pads read Fox pilot, Rain harbor and Pixel art." data-film="F4"></video></div><figcaption>Film: three taps write the prompt. Example picture. Your image tool makes it. PromptLux builds the prompt.</figcaption></figure>
+    <div>
+      <div class="build box">
+        <p class="parts-l" id="parts-l">Take a part out and see what is left.</p>
+        <div class="parts" role="group" aria-labelledby="parts-l">
+          <label class="part p1"><input type="checkbox" id="p1" checked><span>Fox pilot</span></label>
+          <label class="part p2"><input type="checkbox" id="p2" checked><span>Rain harbor</span></label>
+          <label class="part p3"><input type="checkbox" id="p3" checked><span>Pixel art</span></label>
+        </div>
+        <p class="built" data-verbatim><span class="t1">A fox pilot in a dark flight suit with neon trim sits in the command chair of a starship bridge, amber consoles, plasma tubes crackling blue and violet, </span><span class="t2">outside the wide windows: a rainy harbor city of towers, airships and a docked ship at teal dusk, </span><span class="t3">detailed 16-bit pixel art, wide shot, warm cabin light against cool neon. </span></p>
+        <figure><img src="assets/img/example-fox-1186.webp" srcset="assets/img/example-fox-760.webp 760w, assets/img/example-fox-1186.webp 1186w" sizes="(min-width:1024px) 640px, 92vw" width="1186" height="662" loading="lazy" decoding="async" alt="Pixel art: a grown fox in a dark flight suit sits in the command chair of a starship bridge, with amber consoles, glowing plasma tubes and a rainy harbor city behind the windows."><figcaption>Example picture. Your image tool makes it. PromptLux builds the prompt.</figcaption></figure>
       </div>
-      <div>
-        <dt>Three keyboard styles</dt>
-        <dd>Prompt Deck (pads with pictures, glyphs or short labels, and a chip for each deck), a text list, or a list with pictures. There is an Undo button, and the golden key sits between Space and Return.</dd>
-      </div>
-      <div>
-        <dt>One JSON file you own</dt>
-        <dd>Export prompts and texts, versions, collections, variables, decks and settings as one JSON file you own. Attached pictures are not in it.</dd>
-      </div>
-      <div>
-        <dt>On-device intelligence, optional</dt>
-        <dd>On an iPhone with Apple Intelligence switched on: the drafts of Reply, for English and German messages, Reword, Prompt Doctor rewrites and suggestions. Everything else works without it.</dd>
-      </div>
-      <div>
-        <dt>Requirements</dt>
-        <dd>An iPhone with system version 26 or later. The keyboard is an optional extension you switch on in Settings. The app and its ready-made prompts and texts are in English.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section id="privacy" class="sec wrap" aria-labelledby="privacy-h">
-    <div class="sec-head">
-      <span class="eyebrow">Privacy</span>
-      <h2 id="privacy-h">Private by design.</h2>
-      <p class="lead">Your data stays on your iPhone. No account, no server.</p>
+      <p class="note">We made these three pads for this picture. Make yours the same way.</p>
+      <p class="slogan">Creating instead of retyping.</p>
     </div>
-    <dl class="terms">
-      <div>
-        <dt>The keyboard works without Full Access.</dt>
-        <dd>Showing your decks, inserting pads, filling variables and drafting a reply to text you selected need no Full Access.</dd>
+  </div>
+</section>
+<section class="sec wrap" id="recipes" aria-labelledby="h-recipes">
+  <h2 id="h-recipes">Build a prompt step by step, on the keyboard.</h2>
+  <p class="intro">A recipe walks you through a prompt. APE, for example: the action, the purpose, what you expect. Each step offers ready lines. Tap one, the recipe moves on, and your prompt grows in the field. The golden key, between Space and Return, can open your Recipe Pad.</p>
+  <div class="duo right">
+    <figure class="film"><div class="frame"><video src="assets/film/film-recipes.mp4" poster="assets/film/film-recipes-poster.webp" width="640" height="1390" controls muted playsinline preload="none" aria-label="A recipe on the keyboard. The recipe APE open on the PromptLux keyboard: the step Expectation with green rows to choose from, and two finished lines in the field above." data-film="F2"></video></div><figcaption>Film: the golden key opens the Recipe Pad, and the recipe APE builds a prompt in three taps. In the app you choose what the golden key opens.</figcaption></figure>
+    <div>
+      <div class="items">
+        <div><h3>16 recipes, ready to use</h3><p>Each has 3 to 5 steps, and each step has its own color.</p></div>
+        <div><h3>On a pad of their own</h3><p>Place recipes on your Recipe Pad as small, wide or large tiles.</p></div>
+        <div><h3>Recipes of your own</h3><p>With PromptLux Max you build your own: pick the steps, put your prompts in.</p></div>
       </div>
-      <div>
-        <dt>Full Access for four optional things.</dt>
-        <dd>The Add button; saving a pad you fill on the keyboard; Paste in the Reply panel, for a message or screenshot you copied; and, only if you switch it on, a copy of a note’s list on the clipboard. Each works only when you tap it. Reading the chat with the Action Button may need Full Access too.</dd>
+      <p class="lvl">The Recipe Pad is part of PromptLux Pro and PromptLux Max.</p>
+      <figure class="screen"><div class="frame"><img src="assets/img/recipe-pad-1144.webp" srcset="assets/img/recipe-pad-748.webp 748w, assets/img/recipe-pad-1144.webp 1144w" sizes="(min-width:1024px) 480px, 92vw" width="1144" height="988" loading="lazy" decoding="async" alt="The Recipe Pad on the PromptLux keyboard in the look Megawatt: large tiles named COAST, APE and CARE with smaller tiles around them, yellow letters on dark colors."></div><figcaption>The Recipe Pad in the look Megawatt, with four rows as in PromptLux Max.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="sec wrap" id="looks" aria-labelledby="h-looks">
+  <h2 id="h-looks">Your deck, your look.</h2>
+  <p class="intro">Put the prompts you use on the pads, in the order your thumb likes. Then dress them up.</p>
+  <div class="duo">
+    <figure class="film"><div class="frame"><video src="assets/film/film-build-your-deck.mp4" poster="assets/film/film-build-your-deck-poster.webp" width="640" height="1390" controls muted playsinline preload="none" aria-label="Build your deck. The Deck tab of PromptLux in the look Gold: a full deck of 24 pads above the list of prompts one can drag onto it." data-film="F3"></video></div><figcaption>Film: drag a prompt onto the deck, and its pad inserts it.</figcaption></figure>
+    <div>
+      <div class="items">
+        <div><h3>Give every pad a face</h3><p>A neon sign, a picture, a symbol or a short word. You see what a pad does before you tap it.</p></div>
+        <div><h3>25 pixel-art icons</h3><p>They come with the app. Put one on any pad you like.</p></div>
+        <div><h3>18 looks for the keyboard</h3><p>One look changes the whole board. 14 of them come with PromptLux Pro, all 18 with PromptLux Max.</p></div>
       </div>
-      <div>
-        <dt>No network code of its own.</dt>
-        <dd>The keyboard has no network code at all. The app contacts one outside service only: the App Store, for purchases. Our App Store privacy answer: “Data Not Collected”.</dd>
+      <figure class="icons"><div class="row"><img src="assets/img/pixel-tailstar-highlight.webp" width="144" height="144" loading="lazy" decoding="async" alt="Star in the curl of a fox tail"><img src="assets/img/pixel-fox-den-home.webp" width="144" height="144" loading="lazy" decoding="async" alt="Small house with fox ears"><img src="assets/img/pixel-foxeye-camera.webp" width="144" height="144" loading="lazy" decoding="async" alt="Camera with fox ears"><img src="assets/img/pixel-paw-gear.webp" width="144" height="144" loading="lazy" decoding="async" alt="Gear with a paw print"><img src="assets/img/pixel-tailfire-launch.webp" width="144" height="144" loading="lazy" decoding="async" alt="Fox tail rising like a rocket"><img src="assets/img/pixel-foxglow-light.webp" width="144" height="144" loading="lazy" decoding="async" alt="Light bulb with fox ears and a moon inside"><img src="assets/img/pixel-melody-tail.webp" width="144" height="144" loading="lazy" decoding="async" alt="Music note with a fox tail"><img src="assets/img/pixel-tail-talk.webp" width="144" height="144" loading="lazy" decoding="async" alt="Speech bubble with a fox tail"><img src="assets/img/pixel-foxnose-compass.webp" width="144" height="144" loading="lazy" decoding="async" alt="Compass star with a fox head at the top"><img src="assets/img/pixel-fox-ear-microphone.webp" width="144" height="144" loading="lazy" decoding="async" alt="Microphone with fox ears"></div><figcaption>Some of the 25 pixel-art icons in the app.</figcaption></figure>
+      <div class="shelf">
+        <figure><div class="frame"><img src="assets/img/deck-everyday-neon-1144.webp" srcset="assets/img/deck-everyday-neon-748.webp 748w, assets/img/deck-everyday-neon-1144.webp 1144w" sizes="(min-width:1024px) 376px, 92vw" width="1144" height="988" loading="lazy" decoding="async" alt="The PromptLux keyboard with the Everyday deck in the look Liquid Dark: four rows of pads with neon signs and pictures, the last place holds a yellow note named List. Below them Undo, Space, the golden key and Return."></div><figcaption>Liquid Dark, the look PromptLux starts with.</figcaption></figure>
+        <figure><div class="frame"><img src="assets/img/deck-everyday-gold-1144.webp" srcset="assets/img/deck-everyday-gold-748.webp 748w, assets/img/deck-everyday-gold-1144.webp 1144w" sizes="(min-width:1024px) 376px, 92vw" width="1144" height="988" loading="lazy" decoding="async" alt="The PromptLux keyboard with the Everyday deck in the look Gold: four rows of dark pads with golden signs and pictures, the last place holds a yellow note named List."></div><figcaption>Gold at night, a look of PromptLux Max.</figcaption></figure>
       </div>
-      <div>
-        <dt>Replies are drafted on your iPhone.</dt>
-        <dd>Apple Intelligence drafts on the device. Your data stays on your iPhone. PromptLux holds a message and its drafts in memory only, and a message for at most five minutes.</dd>
-      </div>
-    </dl>
-    <p class="after"><a href="privacy.html">Read the privacy policy</a></p>
-  </section>
-
-</main>
-
-<footer class="site">
+    </div>
+  </div>
+</section>
+<section class="sec band" id="christmas" aria-labelledby="h-christmas">
+  <div class="string" aria-hidden="true"></div>
   <div class="wrap">
-    <ul role="list">
-      <li><a href="support.html">Support</a></li>
-      <li><a href="troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="privacy.html">Privacy Policy</a></li>
-      <li><a href="support.html#impressum" lang="de">Impressum</a></li>
+    <div class="split">
+      <div>
+        <h2 id="h-christmas">24 Christmas prompts, one tap each.</h2>
+        <p class="intro">Cards, gifts, recipes, wishes: the Christmas deck covers eight themes with three prompts each. 12 ready wishes wait on a second deck.</p>
+        <p class="lvl">Part of PromptLux Pro and PromptLux Max.</p>
+        <p><a class="more" href="christmas/">See the Christmas deck</a></p>
+      </div>
+      <figure class="screen"><div class="frame winter"><img src="assets/img/deck-christmas-gold-1144.webp" srcset="assets/img/deck-christmas-gold-748.webp 748w, assets/img/deck-christmas-gold-1144.webp 1144w" sizes="(min-width:1024px) 480px, 92vw" width="1144" height="988" loading="lazy" decoding="async" alt="The PromptLux keyboard with the Christmas deck in the look Gold: 24 pads with winter pictures in four rows. Below them Undo, Space, the golden key and Return."></div><figcaption>The Christmas deck in the look Gold, with pictures on the pads.</figcaption></figure>
+    </div>
+    <ul class="fields">
+      <li class="box"><img class="sign" src="assets/px/field-card.svg" width="48" height="48" loading="lazy" alt=""><h3>Cards</h3><p>A calm front, a matching set, a greeting line</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-picture.svg" width="48" height="48" loading="lazy" alt=""><h3>Festive pictures</h3><p>A still life, a snowy wallpaper, a series</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-wish.svg" width="48" height="48" loading="lazy" alt=""><h3>Wishes</h3><p>For a friend, for work, after a hard year</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-list.svg" width="48" height="48" loading="lazy" alt=""><h3>Lists and plans</h3><p>The days before, the gift list, the cooking times</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-search.svg" width="48" height="48" loading="lazy" alt=""><h3>Finding dishes</h3><p>Cookies, a festive main dish, a check of one you found</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-book.svg" width="48" height="48" loading="lazy" alt=""><h3>Cookbooks</h3><p>Tidy the family recipes, plan the pages, picture the cover</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-design.svg" width="48" height="48" loading="lazy" alt=""><h3>Festive design</h3><p>Wrapping paper, gift tags, looks of the season</p></li>
+      <li class="box"><img class="sign" src="assets/px/field-trend.svg" width="48" height="48" loading="lazy" alt=""><h3>Trends</h3><p>What is rising, ideas from one trend, a December calendar</p></li>
     </ul>
-    <p>The framed screens are captures from the PromptLux app, resized and cropped; the Prompt Deck at the top of the page is redrawn in HTML and CSS from the app’s ready-made Everyday deck and its pad art.</p>
-    <p>Apple, iPhone and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. Apple Intelligence is a trademark of Apple Inc. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. PromptLux is not affiliated with, sponsored or endorsed by Apple.</p>
-    <p>PromptLux</p>
+  </div>
+  <div class="street" aria-hidden="true"></div>
+</section>
+<section class="sec wrap" id="setup" aria-labelledby="h-setup">
+  <h2 id="h-setup">Set it up once. Tap from then on.</h2>
+  <p class="intro">Three steps, and your prompts are on your keyboard.</p>
+  <ol class="steps">
+    <li class="box"><img class="sign step" src="assets/px/step-1.svg" width="45" height="39" loading="lazy" alt=""><h3>Add the keyboard</h3><p>On your iPhone, open Settings › General › Keyboard › Keyboards › Add New Keyboard and choose PromptLux.</p></li>
+    <li class="box"><img class="sign step" src="assets/px/step-2.svg" width="45" height="39" loading="lazy" alt=""><h3>Fill your deck</h3><p>The Everyday deck is ready when you open the app. Add a ready prompt or write your own, and drag it onto the deck.</p></li>
+    <li class="box"><img class="sign step" src="assets/px/step-3.svg" width="45" height="39" loading="lazy" alt=""><h3>Tap a pad</h3><p>In a compatible app, hold the globe key and pick PromptLux. Tap a pad, read the prompt, press send.</p></li>
+  </ol>
+  <p class="note">Your usual keyboard stays for typing. The globe key switches between the two. Some text fields do not accept other keyboards. There, the iPhone keyboard stays.</p>
+</section>
+<section class="sec wrap" id="levels" aria-labelledby="h-levels">
+  <h2 class="wide" id="h-levels">The free version, PromptLux Pro and PromptLux Max.</h2>
+  <ul class="nums">
+    <li><span class="sr">24 pads on a board</span><span class="dg" aria-hidden="true"><svg class="hl" style="--w:12" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M1 2h3v1h-3zM6 2h1v3h-1zM9 2h1v3h-1zM0 3h1v1h-1zM4 3h1v2h-1zM2 5h2v1h-2zM6 5h5v1h-5zM1 6h1v1h-1zM9 6h1v3h-1zM0 7h1v1h-1zM0 8h5v1h-5z"></path></g><path fill="#FF9A3D" d="M1 2h3v1h-3zM6 2h1v3h-1zM9 2h1v3h-1zM0 3h1v1h-1zM4 3h1v2h-1zM2 5h2v1h-2zM6 5h5v1h-5zM1 6h1v1h-1zM9 6h1v3h-1zM0 7h1v1h-1zM0 8h5v1h-5z"></path></svg><i class="br"></i></span><p aria-hidden="true">pads on a board</p></li>
+    <li><span class="sr">16 ready recipes</span><span class="dg" aria-hidden="true"><svg class="hl" style="--w:10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M1 2h1v1h-1zM5 2h3v1h-3zM0 3h2v1h-2zM4 3h1v2h-1zM1 4h1v4h-1zM4 5h4v1h-4zM4 6h1v2h-1zM8 6h1v2h-1zM0 8h3v1h-3zM5 8h3v1h-3z"></path></g><path fill="#FF9A3D" d="M1 2h1v1h-1zM5 2h3v1h-3zM0 3h2v1h-2zM4 3h1v2h-1zM1 4h1v4h-1zM4 5h4v1h-4zM4 6h1v2h-1zM8 6h1v2h-1zM0 8h3v1h-3zM5 8h3v1h-3z"></path></svg><i class="br"></i></span><p aria-hidden="true">ready recipes</p></li>
+    <li><span class="sr">18 looks</span><span class="dg" aria-hidden="true"><svg class="hl" style="--w:10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M1 2h1v1h-1zM5 2h3v1h-3zM0 3h2v1h-2zM4 3h1v2h-1zM8 3h1v2h-1zM1 4h1v4h-1zM5 5h3v1h-3zM4 6h1v2h-1zM8 6h1v2h-1zM0 8h3v1h-3zM5 8h3v1h-3z"></path></g><path fill="#FF9A3D" d="M1 2h1v1h-1zM5 2h3v1h-3zM0 3h2v1h-2zM4 3h1v2h-1zM8 3h1v2h-1zM1 4h1v4h-1zM5 5h3v1h-3zM4 6h1v2h-1zM8 6h1v2h-1zM0 8h3v1h-3zM5 8h3v1h-3z"></path></svg><i class="br"></i></span><p aria-hidden="true">looks</p></li>
+    <li><span class="sr">25 pixel-art icons</span><span class="dg" aria-hidden="true"><svg class="hl" style="--w:12" viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><g class="hs" transform="translate(1 1)"><path d="M1 2h3v1h-3zM6 2h5v1h-5zM0 3h1v1h-1zM4 3h1v2h-1zM6 3h1v1h-1zM6 4h4v1h-4zM2 5h2v1h-2zM10 5h1v3h-1zM1 6h1v1h-1zM0 7h1v1h-1zM6 7h1v1h-1zM0 8h5v1h-5zM7 8h3v1h-3z"></path></g><path fill="#FF9A3D" d="M1 2h3v1h-3zM6 2h5v1h-5zM0 3h1v1h-1zM4 3h1v2h-1zM6 3h1v1h-1zM6 4h4v1h-4zM2 5h2v1h-2zM10 5h1v3h-1zM1 6h1v1h-1zM0 7h1v1h-1zM6 7h1v1h-1zM0 8h5v1h-5zM7 8h3v1h-3z"></path></svg><i class="br"></i></span><p aria-hidden="true">pixel-art icons</p></li>
+  </ul>
+  <div class="levels">
+    <div class="level l1"><img class="sign" src="assets/px/level-free.svg" width="48" height="48" loading="lazy" alt=""><h3>The free version</h3><p>A small deck to get to know the keyboard.</p>
+      <ul><li>One prompt deck with 12 pads and one text deck with 6</li><li>20 ready-made prompts and 6 texts, and room for 10 prompts and 6 texts of your own</li><li>5 of the 18 looks: Indigo, Ocean, Forest, Liquid Dark and Lamplight</li><li>A look inside the recipes and the packs</li></ul>
+      </div>
+    <div class="level l2"><img class="sign" src="assets/px/level-pro.svg" width="48" height="48" loading="lazy" alt=""><h3>PromptLux Pro</h3><p>The whole deck, and the packs to fill it.</p>
+      <ul><li>Every deck and every pad</li><li>All 33 ready-made prompts and 12 texts, and all nine packs</li><li>No limit on your own prompts and texts</li><li>14 of the 18 looks</li><li>The Recipe Pad with two rows of recipes, and one recipe in the app’s Recipe Builder</li><li>Four notes on the keyboard: collect texts and turn them into one list</li><li>The Christmas deck with its 24 prompts and 12 wishes</li></ul>
+      <p class="buy">Bought in the app: a monthly plan, or a one-time purchase. The monthly plan renews until you cancel it.</p></div>
+    <div class="level l3"><img class="sign" src="assets/px/level-max.svg" width="48" height="48" loading="lazy" alt=""><h3>PromptLux Max</h3><p>Everything in PromptLux Pro, and more room to build.</p>
+      <ul><li>All 18 looks, with Ivory, Gold and Steel among them</li><li>The Recipe Pad with all four rows</li><li>Every recipe of the Recipe Builder, and recipes of your own</li><li>Longer notes, and notes of your own in more colors</li></ul>
+      <p class="buy">Bought in the app: a one-time purchase.</p></div>
+  </div>
+</section>
+<section class="sec end close" id="get" aria-labelledby="h-get">
+  <div class="wrap">
+    <h2 id="h-get">Create ridiculous content in minutes, not hours.</h2>
+    <p class="intro">PromptLux inserts the prompt. Your AI tools make the content, and your eye decides what stays.</p>
+    <p class="cta"><a class="btn" href="https://apps.apple.com/app/id6804645659">Get PromptLux on the App Store</a></p>
+  </div>
+  <div class="skyline" aria-hidden="true"><b></b><i class="fir"></i><i class="gift"></i><i class="gift2"></i></div>
+  <div class="street" aria-hidden="true"></div>
+</section>
+</main>
+<footer class="foot joined">
+  <div class="wrap">
+    <p>For iPhone with iOS 26 or later. The app is in English.</p>
+    <nav aria-label="More"><ul>
+      <li><a href="support.html">Support</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="support.html#impressum" lang="de">Impressum</a></li>
+    </ul></nav>
+    <p class="fine">The screens and films on this page show PromptLux, resized and cropped. The deck you can tap and the city are drawn for this page; the prompts on the pads are the app’s own, word for word. On its Everyday deck, two pads hold other ready-made prompts than in the app.</p>
+    <p class="fine">Apple, iPhone and iCloud are trademarks of Apple Inc., registered in the U.S. and other countries. Apple Intelligence is a trademark of Apple Inc. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. PromptLux is not affiliated with, sponsored or endorsed by Apple.</p>
   </div>
 </footer>
-
 </body>
 </html>

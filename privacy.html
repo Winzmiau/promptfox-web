@@ -1,120 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
 <title>PromptLux — Privacy Policy</title>
 <meta name="description" content="Privacy policy for PromptLux for iPhone: what the app and its optional keyboard do with your data, and who to contact.">
-<link rel="canonical" href="https://promptlux.app/privacy.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070816">
 <meta property="og:title" content="PromptLux — Privacy Policy">
 <meta property="og:description" content="What PromptLux and its optional keyboard do with your data, and who to contact.">
+<meta property="og:image" content="https://promptlux.app/assets/promptfox-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words “Stop retyping. Tap a prompt.” in pixel letters beside a deck of lit pads, in front of a pixel-art city at night.">
 <meta property="og:url" content="https://promptlux.app/privacy.html">
-<style>
-:root {
-  color-scheme: light dark;
-  /* light: warm paper (the support pages' own ground), ink, one accent (ember, darkened for text) */
-  --bg: #FAF8F5; --surface: #FFFFFF; --line: #E6E1DA;
-  --ink: #14182A; --ink-2: #4E5468;
-  --accent: #A8420A; --on-accent: #FFFFFF;
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
-  /* type: five sizes only */
-  --t-small: 0.875rem;
-  --t-body: 1.0625rem;
-  --t-h3: 1.25rem;
-  --t-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
-  --t-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* dark: the site's own Night */
-    --bg: #080B14; --surface: #11182E; --line: #1E2740;
-    --ink: #F7F9FC; --ink-2: #AAB3C2;
-    --accent: #F47A24; --on-accent: #080B14;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font); font-size: var(--t-body); line-height: 1.6;
-  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-h1 { font-size: var(--t-h1); line-height: 1.08; }
-h2 { font-size: var(--t-h2); line-height: 1.15; }
-h3 { font-size: var(--t-h3); line-height: 1.3; letter-spacing: -0.01em; }
-p { margin: 0; }
-p + p { margin-top: var(--s-3); }
-code { font-family: var(--mono); font-size: 0.92em; }
-.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: var(--s-4); }
-.muted { color: var(--ink-2); }
-.skip { position: absolute; left: var(--s-4); top: -80px; z-index: 10; padding: var(--s-2) var(--s-3);
-  background: var(--surface); color: var(--ink); border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center; }
-.skip:focus { top: var(--s-4); }
-
-/* header */
-.top { padding-block: var(--s-3); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-6); flex-wrap: wrap; }
-.lockup { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
-.lockup img { width: 32px; height: 32px; border-radius: 8px; }
-.top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-.top nav a { color: var(--ink-2); text-decoration: none; font-size: var(--t-small); display: inline-flex; align-items: center; min-height: 44px; }
-.top nav a:hover { color: var(--ink); text-decoration: underline; }
-
-/* footer */
-footer.site { margin-top: var(--s-16); padding-block: var(--s-8) var(--s-12); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
-footer.site ul { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-footer.site ul a { color: var(--ink-2); display: inline-flex; align-items: center; min-height: 44px; }
-footer.site p { max-width: 70ch; }
-footer.site p + p { margin-top: var(--s-2); }
-
-/* ---------- support, privacy, troubleshooting ---------- */
-main.wrap { max-width: 760px; padding-top: var(--s-4); padding-bottom: var(--s-8); }
-.home { margin: 0; }
-.home a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-small); }
-.logo { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
-.logo .mark { width: 40px; height: 40px; border-radius: 9px; }
-.logo h1, main.wrap > h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem); }
-.tag { color: var(--ink-2); margin-top: var(--s-2); margin-bottom: var(--s-8); }
-main.wrap h2 { font-size: var(--t-h3); margin: var(--s-12) 0 var(--s-3); }
-main.wrap h3 { font-size: var(--t-body); margin: var(--s-6) 0 var(--s-2); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-6); margin: var(--s-3) 0; }
-.card ul, .card ol { padding-left: 1.2em; margin: 0; }
-.card p + ul, .card p + ol, .card ul + p, .card ol + p { margin-top: var(--s-3); }
-@media (max-width: 480px) { .card { padding: var(--s-4) 20px; } }
-.card li { margin: var(--s-3) 0; }
-.card li:first-child { margin-top: 0; }
-.card li:last-child { margin-bottom: 0; }
-.card ol ol, .card li ol { margin-top: var(--s-2); }
-.card ol li, .card li ol li { margin: var(--s-2) 0; }
-.qa { margin: 0; }
-.qa dt { font-weight: 600; }
-.qa dd { margin: var(--s-2) 0 0; color: var(--ink); }
-.qa dd + dt { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); }
-.de { border-left: 3px solid var(--accent); padding-left: var(--s-4); margin-top: var(--s-3); color: var(--ink-2); }
-.gap { margin-top: var(--s-2); }
-p > strong > a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
-main.wrap > footer { margin-top: var(--s-12); padding-top: var(--s-6); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
-main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); }
-.toc { list-style: none; padding: 0; margin: 0; }
-.toc li { margin: 0; }
-.toc a { display: inline-flex; align-items: center; min-height: 44px; }
-</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PromptLux">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://promptlux.app/privacy.html">
+<link rel="icon" type="image/webp" sizes="96x96" href="assets/img/icon-96.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/pl-site.css">
 </head>
-<body>
-<main class="wrap">
-  <p class="home"><a href="/">← PromptLux home</a></p>
-  <div class="logo"><img class="mark" src="assets/icon-256.png" width="40" height="40" alt=""><h1>PromptLux — Privacy Policy</h1></div>
+<body class="calm">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="assets/img/icon-96.webp" width="30" height="30" alt="">PromptLux</a>
+  <input class="menu-i" type="checkbox" id="menu"><label class="menu-b" for="menu">Menu</label>
+  <nav class="nav" aria-label="Main">
+    <a href="./#how">How it works</a><a href="christmas/">Christmas deck</a><a href="./#looks">Looks</a><a href="./#levels">Levels</a><a href="support.html">Support</a>
+  </nav>
+</header>
+<main class="wrap" id="main">
+  <p class="home"><a href="./">← PromptLux home</a></p>
+  <div class="logo"><img class="mark" src="assets/img/icon-96.webp" width="40" height="40" alt=""><h1>PromptLux — Privacy Policy</h1></div>
   <p class="tag">Effective for PromptLux for iPhone, version 1.0 and later. What is marked “from version 1.2” or “from version 1.2.1” applies from that version on. Last updated: 22 November 2026.</p>
-
   <div class="card">
     <p><strong>The PromptLux app sends none of your data and tracks nothing. Your data stays
        on your iPhone.</strong> It does not collect or transmit personal data: no account,
@@ -140,7 +60,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
           remain where they are until you delete them there.</li>
     </ul>
   </div>
-
   <h2>The PromptLux keyboard</h2>
   <div class="card">
     <p>PromptLux includes an optional custom keyboard for inserting your saved prompts and texts
@@ -170,7 +89,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
           PromptLux.</li>
     </ul>
   </div>
-
   <h2>Notes on the keyboard (from version 1.2.1)</h2>
   <div class="card">
     <p>A note is the note glyph you put on a deck in the app. On the keyboard it collects
@@ -193,7 +111,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
           allow that app to paste.</li>
     </ul>
   </div>
-
   <h2>Reply and the golden key (from version 1.2)</h2>
   <div class="card">
     <p>The keyboard’s golden key opens Reply, which drafts an answer to a message you hand to it. You can hand
@@ -222,7 +139,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
           and you are responsible for the message you send.</li>
     </ul>
   </div>
-
   <h2>Purchases (from version 1.2)</h2>
   <div class="card">
     <p>PromptLux Pro is bought through the App Store, once or as a monthly plan. From
@@ -236,7 +152,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
        iPhone whether you have bought one of them or bought the app before version 1.2; the
        app learns only what you have bought, and this check sends us nothing.</p>
   </div>
-
   <h2>Actions you control</h2>
   <div class="card">
     <p>PromptLux moves content only when you choose to: inserting with the keyboard,
@@ -245,14 +160,12 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
        contains your text library, versions, collections, variables, decks and settings,
        but not attached pictures or the texts on your notes.</p>
   </div>
-
   <h2>Changes</h2>
   <div class="card">
     <p>If a future version ever changes any of this (for example optional iCloud sync,
        which would place your data in <em>your</em> iCloud account), this page and the
        App Store listing will say so clearly before the feature ships.</p>
   </div>
-
   <h2 id="this-website">This website</h2>
   <div class="card">
     <p>These pages are static: no cookies, no scripts, nothing loaded from third parties.
@@ -341,7 +254,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
        “Controller and contact” below. For processing that OpenAI carries out under its own
        responsibility you can also contact OpenAI.</p>
   </div>
-
   <h2 lang="de">Deutsch — Datenschutzerklärung</h2>
   <div class="card" lang="de">
     <p><strong>Die PromptLux-App sendet keine Ihrer Daten und betreibt kein Tracking. Ihre Daten bleiben auf Ihrem iPhone.</strong> Die App erhebt und überträgt keine personenbezogenen Daten: kein Konto, kein Server, keine Analyse.</p>
@@ -419,7 +331,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
        Verarbeitungen, die OpenAI in eigener Verantwortung durchführt, können Sie sich auch an OpenAI wenden.</p>
     <p class="de">Stand: 22. November 2026.</p>
   </div>
-
   <h2>Controller and contact</h2>
   <div class="card">
     <p>Controller (Art. 13(1)(a) GDPR): Helmut Müller-Leutgeb, Kärntner Straße 32, 8720 Knittelfeld, Austria —
@@ -439,9 +350,16 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
     <p class="gap">Other questions about this policy: see the
        <a href="support.html">support page</a>.</p>
   </div>
-
   <footer>PromptLux · this page is the App Store Privacy Policy URL ·
     <a href="support.html">Support</a> · <a href="support.html#impressum" lang="de">Impressum</a></footer>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <p>For iPhone with iOS 26 or later. The app is in English.</p>
+    <nav aria-label="More"><ul>
+      <li><a href="support.html">Support</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="support.html#impressum" lang="de">Impressum</a></li>
+    </ul></nav>
+  </div>
+</footer>
 </body>
 </html>

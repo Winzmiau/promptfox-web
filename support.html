@@ -5,130 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PromptLux Support</title>
 <meta name="description" content="PromptLux support: switching the keyboard on, Full Access, the golden key, Reply, the free version, PromptLux Pro and PromptLux Max, and how to reach us.">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" sizes="256x256" href="assets/icon-256.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
-<link rel="canonical" href="https://promptlux.app/support.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070816">
 <meta property="og:title" content="PromptLux Support">
 <meta property="og:description" content="Contact, frequently asked questions and Impressum for PromptLux for iPhone.">
+<meta property="og:image" content="https://promptlux.app/assets/promptfox-og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words “Stop retyping. Tap a prompt.” in pixel letters beside a deck of lit pads, in front of a pixel-art city at night.">
 <meta property="og:url" content="https://promptlux.app/support.html">
-<style>
-:root {
-  color-scheme: light dark;
-  /* light: warm paper (the support pages' own ground), ink, one accent (ember, darkened for text) */
-  --bg: #FAF8F5; --surface: #FFFFFF; --line: #E6E1DA;
-  --ink: #14182A; --ink-2: #4E5468;
-  --accent: #A8420A; --on-accent: #FFFFFF;
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
-  /* type: five sizes only */
-  --t-small: 0.875rem;
-  --t-body: 1.0625rem;
-  --t-h3: 1.25rem;
-  --t-h2: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
-  --t-h1: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --radius: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* dark: the site's own Night */
-    --bg: #080B14; --surface: #11182E; --line: #1E2740;
-    --ink: #F7F9FC; --ink-2: #AAB3C2;
-    --accent: #F47A24; --on-accent: #080B14;
-  }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font); font-size: var(--t-body); line-height: 1.6;
-  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
-}
-img { display: block; max-width: 100%; height: auto; }
-a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-a:hover { color: var(--ink); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
-h1 { font-size: var(--t-h1); line-height: 1.08; }
-h2 { font-size: var(--t-h2); line-height: 1.15; }
-h3 { font-size: var(--t-h3); line-height: 1.3; letter-spacing: -0.01em; }
-p { margin: 0; }
-p + p { margin-top: var(--s-3); }
-code { font-family: var(--mono); font-size: 0.92em; }
-.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: var(--s-4); }
-.muted { color: var(--ink-2); }
-.skip { position: absolute; left: var(--s-4); top: -80px; z-index: 10; padding: var(--s-2) var(--s-3);
-  background: var(--surface); color: var(--ink); border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center; }
-.skip:focus { top: var(--s-4); }
-
-/* header */
-.top { padding-block: var(--s-3); display: flex; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-6); flex-wrap: wrap; }
-.lockup { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.0625rem; }
-.lockup img { width: 32px; height: 32px; border-radius: 8px; }
-.top nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-.top nav a { color: var(--ink-2); text-decoration: none; font-size: var(--t-small); display: inline-flex; align-items: center; min-height: 44px; }
-.top nav a:hover { color: var(--ink); text-decoration: underline; }
-
-/* footer */
-footer.site { margin-top: var(--s-16); padding-block: var(--s-8) var(--s-12); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
-footer.site ul { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-footer.site ul a { color: var(--ink-2); display: inline-flex; align-items: center; min-height: 44px; }
-footer.site p { max-width: 70ch; }
-footer.site p + p { margin-top: var(--s-2); }
-
-/* ---------- support, privacy, troubleshooting ---------- */
-main.wrap { max-width: 760px; padding-top: var(--s-4); padding-bottom: var(--s-8); }
-.home { margin: 0; }
-.home a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-small); }
-.logo { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-4); }
-.logo .mark { width: 40px; height: 40px; border-radius: 9px; }
-.logo h1, main.wrap > h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem); }
-.tag { color: var(--ink-2); margin-top: var(--s-2); margin-bottom: var(--s-8); }
-main.wrap h2 { font-size: var(--t-h3); margin: var(--s-12) 0 var(--s-3); }
-main.wrap h3 { font-size: var(--t-body); margin: var(--s-6) 0 var(--s-2); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-6); margin: var(--s-3) 0; }
-.card ul, .card ol { padding-left: 1.2em; margin: 0; }
-.card p + ul, .card p + ol, .card ul + p, .card ol + p { margin-top: var(--s-3); }
-@media (max-width: 480px) { .card { padding: var(--s-4) 20px; } }
-.card li { margin: var(--s-3) 0; }
-.card li:first-child { margin-top: 0; }
-.card li:last-child { margin-bottom: 0; }
-.card ol ol, .card li ol { margin-top: var(--s-2); }
-.card ol li, .card li ol li { margin: var(--s-2) 0; }
-.qa { margin: 0; }
-.qa dt { font-weight: 600; }
-.qa dd { margin: var(--s-2) 0 0; color: var(--ink); }
-.qa dd + dt { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); }
-.de { border-left: 3px solid var(--accent); padding-left: var(--s-4); margin-top: var(--s-3); color: var(--ink-2); }
-.gap { margin-top: var(--s-2); }
-p > strong > a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; }
-main.wrap > footer { margin-top: var(--s-12); padding-top: var(--s-6); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-small); }
-main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); }
-.toc { list-style: none; padding: 0; margin: 0; }
-.toc li { margin: 0; }
-.toc a { display: inline-flex; align-items: center; min-height: 44px; }
-</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PromptLux">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://promptlux.app/support.html">
+<link rel="icon" type="image/webp" sizes="96x96" href="assets/img/icon-96.webp">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/pl-site.css">
 </head>
-<body>
-<header class="wrap top">
-  <a class="lockup" href="index.html">
-    <img src="assets/icon-256.png" width="32" height="32" alt="">
-    <span>PromptLux</span>
-  </a>
-  <nav aria-label="Site">
-    <ul role="list">
-      <li><a href="index.html#what">What it does</a></li>
-      <li><a href="index.html#how">How it works</a></li>
-      <li><a href="index.html#levels">Levels</a></li>
-      <li><a href="support.html">Support</a></li>
-    </ul>
+<body class="calm">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top wrap">
+  <a class="brand" href="./"><img src="assets/img/icon-96.webp" width="30" height="30" alt="">PromptLux</a>
+  <input class="menu-i" type="checkbox" id="menu"><label class="menu-b" for="menu">Menu</label>
+  <nav class="nav" aria-label="Main">
+    <a href="./#how">How it works</a><a href="christmas/">Christmas deck</a><a href="./#looks">Looks</a><a href="./#levels">Levels</a><a href="support.html">Support</a>
   </nav>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
   <h1>Support</h1>
   <p class="tag">Answers to what people ask first, and how to reach us.</p>
-
   <div class="card">
     <p>Questions, problems, or ideas? Write to us; we answer personally:</p>
     <p class="gap"><strong><a href="mailto:promptfox@psystream.net">promptfox@psystream.net</a></strong></p>
@@ -136,7 +41,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
     <p class="gap">Something not working? Most problems are solved in a minute on the <a href="troubleshooting.html">troubleshooting page</a>.</p>
     <p class="de" lang="de">Fragen oder Probleme? Schreiben Sie uns, wir antworten persönlich.</p>
   </div>
-
   <h2 id="start">Getting started</h2>
   <div class="card">
     <dl class="qa">
@@ -145,10 +49,9 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
       <dt>What is Full Access for, and do I need it?</dt>
       <dd>Full Access is optional. Without it the keyboard shows your decks, inserts pads, fills variables and drafts a reply to text you select. It is used for four things, each only when you tap: Add (saves text you selected to your library), Save in the keyboard’s fill panel (keeps a pad you wrote on the keyboard), Paste in the Reply panel (takes a message or screenshot you copied), and, only if you switch on “Keep a copy in the clipboard” in the app, a copy of a note’s list on the clipboard when you insert it. Reading the chat with the Action Button may need it as well. With Full Access on or off, PromptLux does not transmit your prompts or messages: the keyboard has no network code at all, and the app none of its own. You can switch Full Access off at any time in Settings › General › Keyboard › Keyboards › PromptLux.</dd>
       <dt>What is the golden key?</dt>
-      <dd>The key with a sparkle between Space and Return on the PromptLux keyboard. It opens Reply: hand it a message, pick a tone, and a tap inserts the draft you choose. You press send.</dd>
+      <dd>The key with a sparkle between Space and Return on the PromptLux keyboard. It opens Reply: hand it a message, pick a tone, and a tap inserts the draft you choose. You press send. With PromptLux Pro or PromptLux Max it can also open the Recipe Pad; you choose in the app.</dd>
     </dl>
   </div>
-
   <h2 id="using">Using PromptLux</h2>
   <div class="card">
     <dl class="qa">
@@ -166,7 +69,6 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
       <dd>They run on Apple Intelligence (system version 26 on eligible iPhone models) and appear only where your iPhone provides it. Settings › Intelligence shows what this device supports. Reply and Reword need it as well. The library, packs, Composer and the keyboard’s pads do not depend on it.</dd>
     </dl>
   </div>
-
   <h2 id="reply-key">Reply and the golden key (from version 1.2)</h2>
   <div class="card">
     <dl class="qa">
@@ -185,19 +87,17 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
         Then, in a chat: open Reply with the golden key, and press and hold the Action Button. The Shortcuts app takes a picture of the screen and hands it to PromptLux, which reads the messages on your iPhone and drafts an answer to the newest message of the other person. Your iPhone may ask your permission to hand the picture over; the screen flashes each time a picture is taken. If no Reply panel is waiting, nothing is read. PromptLux reads the picture in memory; it does not add the picture or the chat to your library. Reading the chat may need Full Access. The same section of Settings shows these steps with the names your iPhone uses, and you can switch reading off there at any time.</dd>
     </dl>
   </div>
-
   <h2 id="pro">The free version, PromptLux Pro and PromptLux Max</h2>
   <div class="card">
     <dl class="qa">
       <dt>What is in each level?</dt>
-      <dd>The free version holds the first prompt deck with its first 12 pads, the first text deck with its first 6 pads, 20 of the 33 ready-made prompts, 6 of the 12 ready texts, room for 10 prompts and 6 texts of your own, and 4 of the 12 looks. Pads beyond that stay on your decks, grayed out; nothing is removed. PromptLux Pro opens every deck and every pad, all ready-made prompts and texts, every pack, no limit for your own prompts and texts, 9 of the 12 looks and four notes on the keyboard with 5 texts each. Take it as a monthly plan (new subscribers get the first week free) or as a one-time purchase. PromptLux Max is bought once: it opens everything in PromptLux Pro, all 12 looks with three calm looks of its own, notes of 10 texts and six notes of your own. The App Store shows the price for your country. To see the offers, tap Settings › See PromptLux Pro, open the page PromptLux Max in Settings, or tap a grayed-out pad in the app. If a plan ends, the free version applies again; what you made stays yours and still opens, copies, exports and deletes in the library.</dd>
+      <dd>The free version holds the first prompt deck with its first 12 pads, the first text deck with its first 6 pads, 20 of the 33 ready-made prompts, 6 of the 12 ready texts, room for 10 prompts and 6 texts of your own, and 5 of the 18 looks. Pads beyond that stay on your decks, grayed out; nothing is removed. PromptLux Pro opens every deck and every pad, all ready-made prompts and texts, every pack, no limit for your own prompts and texts, 14 of the 18 looks and four notes on the keyboard with 5 texts each. Take it as a monthly plan (new subscribers get the first week free) or as a one-time purchase. PromptLux Max is bought once: it opens everything in PromptLux Pro, all 18 looks, with four looks of its own, notes of 10 texts and six notes of your own. The App Store shows the price for your country. To see the offers, tap Settings › See PromptLux Pro, open the page PromptLux Max in Settings, or tap a grayed-out pad in the app. If a plan ends, the free version applies again; what you made stays yours and still opens, copies, exports and deletes in the library.</dd>
       <dt>I bought PromptLux before version 1.2. Do I have to pay again?</dt>
       <dd>No. If you bought PromptLux when it was a paid app, you keep PromptLux Pro, for good, and need to do nothing. The app recognizes it on its own: from a library that was already on your iPhone before version 1.2, or from the App Store record that shows your first download was a paid version. After a reinstall or on another iPhone, if the app shows the free version, tap Restore purchases (see below) with the Apple Account you bought PromptLux with.</dd>
       <dt>How do I restore a purchase or manage my monthly plan?</dt>
       <dd>Restore: in PromptLux, Settings › PromptLux Pro › Restore purchases; the Pro page has the same button. Monthly plan: while it runs, Settings › Your PromptLux Pro opens the Pro page with Manage subscription. You can also manage or cancel it in your App Store account settings. The plan renews automatically until you cancel it.</dd>
     </dl>
   </div>
-
   <h2 id="impressum">Impressum (§ 5 ECG) / Offenlegung (§ 25 MedienG)</h2>
   <div class="card">
     <p>
@@ -207,9 +107,16 @@ main.wrap > footer a { display: inline-flex; align-items: center; min-height: 44
       E-Mail: <a href="mailto:promptfox@psystream.net">promptfox@psystream.net</a>
     </p>
   </div>
-
   <footer>PromptLux · this page is the App Store Support URL ·
     <a href="troubleshooting.html">Troubleshooting</a> · <a href="privacy.html">Privacy Policy</a></footer>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <p>For iPhone with iOS 26 or later. The app is in English.</p>
+    <nav aria-label="More"><ul>
+      <li><a href="support.html">Support</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="support.html#impressum" lang="de">Impressum</a></li>
+    </ul></nav>
+  </div>
+</footer>
 </body>
 </html>
